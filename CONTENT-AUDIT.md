@@ -4,6 +4,8 @@
 **Scope:** Inventory + prioritization. **No content edits in this pass.**  
 **Sources:** `docs/migration/import/wordpress-posts.json` (114), `content/chain-posts.ts` (9 draft-ready generated), `content/gone.ts`, Phase 1 link rewrites.
 
+**Follow-ups (2026-12-05 owner decisions):** see [`docs/content-decisions-2026-12-05.md`](./docs/content-decisions-2026-12-05.md) and [`docs/content-outlines-batch-1.md`](./docs/content-outlines-batch-1.md). Protected-page baselines and 410 revive rules live there.
+
 ## Executive summary
 
 | Metric | Count |
