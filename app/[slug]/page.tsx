@@ -2,11 +2,14 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { AffiliateClickTracker } from "@/components/affiliate/affiliate-click-tracker";
 import { AffiliateDisclosure } from "@/components/affiliate/affiliate-disclosure";
+import { TrezorSidebar } from "@/components/affiliate/trezor-sidebar";
 import { ContentImage } from "@/components/content-image";
 import { JsonLd } from "@/components/json-ld";
+import { ArticleHero } from "@/components/redesign/article-hero";
 import { articleContainsAffiliateLinks } from "@/content/posts";
 import { isGoneSlug } from "@/content/gone";
 import { getPost, indexablePosts, postsForSlugs } from "@/lib/content";
+import { isRedesignEnabled } from "@/lib/redesign/flag";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { articleSchema, breadcrumbSchema } from "@/lib/seo/schema";
 
@@ -47,6 +50,68 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
   const relatedPosts = postsForSlugs(post.related).slice(0, 3);
   const showAffiliateDisclosure = articleContainsAffiliateLinks(post);
+  const redesign = isRedesignEnabled();
+
+  if (redesign) {
+    return (
+      <article data-pagefind-body>
+        <AffiliateClickTracker />
+        <JsonLd data={articleSchema(post)} />
+        <JsonLd
+          data={breadcrumbSchema([
+            { name: "Home", href: "/" },
+            { name: "Blog", href: "/blog" },
+            { name: post.title, href: `/${post.slug}` },
+          ])}
+        />
+
+        <ArticleHero
+          title={post.title}
+          excerpt={post.excerpt}
+          categories={post.categories}
+          author={post.author}
+          updatedAt={post.updatedAt}
+          image={post.image}
+        />
+
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-12">
+          <div className="min-w-0">
+            <AffiliateDisclosure detail="This page includes an affiliate offer for Trezor hardware wallets. We may earn a commission if you buy through our link." />
+
+            <div
+              className="wordpress-content mt-8 border-y border-line py-10"
+              dangerouslySetInnerHTML={{ __html: post.html }}
+            />
+
+            <aside className="mt-10 rounded-[16px] border border-line bg-surface-alt p-6">
+              <h2 className="text-xl font-semibold text-foreground">Related reading</h2>
+              <div className="mt-4 grid gap-3">
+                {relatedPosts.length ? (
+                  relatedPosts.map((related) => (
+                    <Link
+                      key={related.slug}
+                      href={`/${related.slug}`}
+                      className="font-medium text-foreground underline underline-offset-4"
+                    >
+                      {related.title}
+                    </Link>
+                  ))
+                ) : (
+                  <Link href="/blog" className="font-medium text-foreground underline underline-offset-4">
+                    Browse all guides
+                  </Link>
+                )}
+              </div>
+            </aside>
+          </div>
+
+          <div className="lg:pb-16">
+            <TrezorSidebar />
+          </div>
+        </div>
+      </article>
+    );
+  }
 
   return (
     <article className="mx-auto max-w-4xl px-5 py-16" data-pagefind-body>

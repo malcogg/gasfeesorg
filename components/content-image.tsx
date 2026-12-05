@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-const unreliableImageHosts = ["old.gasfees.org", "media.go2speed.org"];
+const unreliableImageHosts = ["old.gasfees.org"];
 
 function shouldUsePlaceholder(src?: string) {
   if (!src) return true;
@@ -22,6 +22,7 @@ export function ContentImage({
   eyebrow = "GasFees.org",
   className = "",
   priority = false,
+  fullBleed = false,
 }: {
   src?: string;
   alt?: string;
@@ -29,6 +30,7 @@ export function ContentImage({
   eyebrow?: string;
   className?: string;
   priority?: boolean;
+  fullBleed?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
   const usePlaceholder = failed || shouldUsePlaceholder(src);
@@ -45,6 +47,23 @@ export function ContentImage({
         fetchPriority={priority ? "high" : "auto"}
         onError={() => setFailed(true)}
       />
+    );
+  }
+
+  if (fullBleed) {
+    return (
+      <div
+        className={`absolute inset-0 bg-[radial-gradient(ellipse_at_20%_20%,rgba(94,234,212,0.22),transparent_45%),radial-gradient(ellipse_at_80%_0%,rgba(167,139,250,0.2),transparent_40%),linear-gradient(160deg,#0a0a0a_0%,#141414_55%,#0b1220_100%)] ${className}`}
+        role="img"
+        aria-label={alt || `${title} placeholder image`}
+      >
+        <div className="absolute left-5 top-5 md:left-8 md:top-8">
+          <span className="rounded-full border border-white/15 bg-black/40 px-3 py-1 font-mono text-[0.65rem] font-semibold tracking-[0.18em] text-white/80 uppercase backdrop-blur">
+            {eyebrow}
+          </span>
+        </div>
+        <div className="absolute right-8 top-8 h-16 w-16 rounded-full border border-white/10 bg-white/5" aria-hidden />
+      </div>
     );
   }
 

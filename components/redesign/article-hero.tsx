@@ -1,0 +1,83 @@
+import Link from "next/link";
+import { ContentImage } from "@/components/content-image";
+
+const AUTHOR_AVATARS: Record<string, string> = {
+  "Mr. GasMan": "/authors/mr-gasman.svg",
+};
+
+export function ArticleHero({
+  title,
+  excerpt,
+  categories,
+  author,
+  updatedAt,
+  image,
+}: {
+  title: string;
+  excerpt: string;
+  categories: string[];
+  author: string;
+  updatedAt: string;
+  image?: { src: string; alt?: string };
+}) {
+  const avatar = AUTHOR_AVATARS[author] ?? "/authors/mr-gasman.svg";
+  const eyebrow = categories[0] ?? "Guide";
+
+  return (
+    <header className="relative isolate overflow-hidden border-b border-line">
+      <div className="relative min-h-[56vh] w-full md:min-h-[62vh]">
+        <ContentImage
+          src={image?.src}
+          alt={image?.alt}
+          title={title}
+          eyebrow={eyebrow}
+          className="absolute inset-0 h-full w-full rounded-none border-0 object-cover"
+          priority
+          fullBleed
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/20"
+          aria-hidden
+        />
+
+        <div className="absolute inset-x-0 bottom-0">
+          <div className="mx-auto max-w-7xl px-5 pb-10 pt-24 md:pb-12">
+            <p className="font-mono text-xs font-semibold tracking-[0.22em] text-white/70 uppercase">
+              {categories.join(" / ") || "Guide"}
+            </p>
+            <h1 className="mt-4 max-w-4xl text-4xl font-semibold tracking-[-0.045em] text-white sm:text-5xl md:text-6xl">
+              {title}
+            </h1>
+            <p className="mt-5 max-w-2xl text-base leading-7 text-white/75 md:text-lg md:leading-8">
+              {excerpt}
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="flex items-center gap-3">
+                {/* Local SVG avatar */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={avatar}
+                  alt={author}
+                  width={48}
+                  height={48}
+                  className="h-12 w-12 rounded-full border border-white/25 object-cover"
+                />
+                <div>
+                  <p className="text-sm font-semibold text-white">By {author}</p>
+                  <p className="text-xs text-white/65">Updated {updatedAt}</p>
+                </div>
+              </div>
+              <Link
+                href="/editorial-policy"
+                className="text-sm text-white/75 underline underline-offset-4 hover:text-white"
+              >
+                Editorial policy
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}
