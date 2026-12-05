@@ -1,6 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import type { GasTrackerResponse } from "@/lib/gas/types";
 
 async function fetchGasFees() {
@@ -17,10 +18,49 @@ async function fetchGasFees() {
   return data;
 }
 
+function subscribeVisibility(onChange: () => void) {
+  document.addEventListener("visibilitychange", onChange);
+  return () => document.removeEventListener("visibilitychange", onChange);
+}
+
+function getVisibilitySnapshot() {
+  return !document.hidden;
+}
+
+function getVisibilityServerSnapshot() {
+  return true;
+}
+
+function useTabVisible() {
+  return useSyncExternalStore(subscribeVisibility, getVisibilitySnapshot, getVisibilityServerSnapshot);
+}
+
 export function useEvmGasFees() {
+  const visible = useTabVisible();
+
   return useQuery({
     queryKey: ["evm-gas-fees"],
     queryFn: fetchGasFees,
-    refetchInterval: 30_000,
+    refetchInterval: visible ? 30_000 : false,
+    refetchIntervalInBackground: false,
   });
+}
+
+/** Ticking relative-time label that pauses while the tab is hidden. */
+export function useRelativeUpdatedLabel(iso: string | undefined) {
+  const visible = useTabVisible();
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    if (!visible || !iso) return;
+    const id = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(id);
+  }, [visible, iso]);
+
+  if (!iso) return "—";
+  const seconds = Math.max(0, Math.round((now - new Date(iso).getTime()) / 1000));
+  if (seconds < 60) return `${seconds}s ago`;
+  const minutes = Math.round(seconds / 60);
+  if (minutes < 60) return `${minutes}m ago`;
+  return `${Math.round(minutes / 60)}h ago`;
 }

@@ -102,39 +102,43 @@ export function RedesignHomePage() {
 
       <section className="relative overflow-hidden border-b border-line">
         <div className="pointer-events-none absolute inset-0 rd-hero-glow" aria-hidden />
-        <div className="relative mx-auto grid max-w-7xl gap-10 px-5 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:gap-12 lg:py-20">
-          <div>
-            <p className="rd-fade-up font-mono text-xs font-semibold tracking-[0.32em] text-muted uppercase">
-              Gas fee research, without the noise
-            </p>
-            <h1 className="rd-fade-up rd-delay-1 mt-6 max-w-3xl text-4xl font-semibold tracking-[-0.05em] text-foreground sm:text-5xl md:text-6xl">
+        <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[38%] rd-hero-pulse lg:block" aria-hidden />
+        <div className="relative mx-auto grid max-w-7xl gap-8 px-5 py-12 lg:grid-cols-[minmax(0,1fr)_minmax(280px,30%)] lg:items-center lg:gap-10 lg:py-16">
+          <div className="min-w-0">
+            <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-3 py-1.5">
+              <span className="rd-live-dot" aria-hidden />
+              <p className="font-mono text-[0.65rem] font-semibold tracking-[0.28em] text-muted uppercase">
+                Live fee intel
+              </p>
+            </div>
+            <h1 className="mt-6 max-w-3xl text-4xl font-semibold tracking-[-0.05em] text-foreground sm:text-5xl md:text-6xl">
               Search crypto gas fees before you spend them.
             </h1>
-            <p className="rd-fade-up rd-delay-2 mt-6 max-w-xl text-lg leading-8 text-muted">
+            <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
               Clear guides, chain explainers, calculators, and tracker pages for understanding transaction costs
               across major blockchains.
             </p>
 
-            <div className="rd-fade-up rd-delay-3 mt-8 w-full">
+            <div className="mt-8 w-full max-w-xl">
               <SearchBox large />
             </div>
 
-            <div className="rd-fade-up rd-delay-4 mt-5 flex flex-wrap gap-2">
+            <div className="mt-5 flex flex-wrap gap-2">
               {SEARCH_CHIPS.map((chip) => (
                 <Link
                   key={chip}
                   href={`/search?q=${encodeURIComponent(chip)}`}
-                  className="rounded-full border border-line bg-surface/70 px-4 py-2 text-sm text-muted transition hover:border-foreground hover:text-foreground"
+                  className="rounded-full border border-line bg-surface/70 px-4 py-2 text-sm text-muted transition duration-[var(--rd-dur-micro)] hover:-translate-y-0.5 hover:border-foreground hover:text-foreground"
                 >
                   {chip}
                 </Link>
               ))}
             </div>
 
-            <div className="rd-fade-up rd-delay-5 mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/charts"
-                className="inline-flex items-center gap-2 rounded-[12px] bg-foreground px-5 py-3 text-sm font-semibold text-background transition hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-[12px] bg-foreground px-5 py-3 text-sm font-semibold text-background transition duration-[var(--rd-dur-micro)] hover:opacity-90 active:translate-y-px"
                 data-cta="home_tracker"
               >
                 Open live gas tracker
@@ -142,7 +146,7 @@ export function RedesignHomePage() {
               </Link>
               <Link
                 href="/tools/aptos-gas-fee-calculator"
-                className="rounded-[12px] border border-line bg-surface px-5 py-3 text-sm font-semibold text-foreground transition hover:border-foreground"
+                className="rounded-[12px] border border-line bg-surface px-5 py-3 text-sm font-semibold text-foreground transition duration-[var(--rd-dur-micro)] hover:border-foreground active:translate-y-px"
                 data-cta="home_aptos_calculator"
               >
                 Aptos calculator
@@ -150,7 +154,7 @@ export function RedesignHomePage() {
             </div>
           </div>
 
-          <div className="rd-fade-up rd-delay-3">
+          <div className="min-w-0 lg:justify-self-stretch">
             <LiveGasWidget />
           </div>
         </div>

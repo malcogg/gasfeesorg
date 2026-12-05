@@ -1,7 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter, JetBrains_Mono } from "next/font/google";
-import { AnnouncementBanner } from "@/components/announcement-banner";
 import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import { CtaClickTracker } from "@/components/analytics/cta-click-tracker";
 import { Footer } from "@/components/footer";
@@ -84,7 +83,6 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     <>
       <GoogleAnalytics />
       <CtaClickTracker />
-      <AnnouncementBanner />
       {redesign ? <RedesignHeader /> : <Header />}
       <main className="min-h-screen">{children}</main>
       {redesign ? <RedesignFooter /> : <Footer />}

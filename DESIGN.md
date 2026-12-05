@@ -393,6 +393,58 @@ Store reports under `docs/perf/redesign/`.
 
 ---
 
+## 13. MOTION (proposal — awaiting approval for full pass)
+
+**Status:** Proposed. Hero live-pulse + colorful widget + number flash shipped as a preview experiment. Full motion system below waits for written approval before expanding to page transitions, menus, sparklines, and View Transitions.
+
+### Principle
+
+Motion communicates (data changed, loaded, navigated). It does not decorate. Fast and subtle looks premium on a data site.
+
+### Tokens (CSS variables on `html[data-redesign="true"]`)
+
+| Token | Value |
+| --- | --- |
+| `--rd-dur-micro` | `140ms` (hover, press, toggle) |
+| `--rd-dur-standard` | `240ms` (menus, cards, tabs) |
+| `--rd-dur-page` | `360ms` (page / section) |
+| `--rd-ease-enter` | `cubic-bezier(0.2, 0.8, 0.2, 1)` |
+| `--rd-ease-exit` | `cubic-bezier(0.4, 0, 1, 1)` |
+
+Animate **only** `transform` and `opacity`. Never width/height/top/left.
+
+### Implement (after approval)
+
+1. Live numbers: crossfade/roll on real value change + brief green/red flash; `tabular-nums`; not on every poll.
+2. Live dot pulse + ticking “updated Xs ago”; pause polling/animation when `document.hidden`.
+3. Skeleton loaders sized to final content (widget, tracker, cards) — no spinners, no CLS.
+4. Sparklines/charts: one-time ~600ms stroke-dashoffset draw-in on first view only.
+5. Cards/buttons: 2–4px hover lift, border-glow fade, soft press; focus-visible never animated away.
+6. Page transitions: View Transitions API (`next.config` `viewTransition`) — short crossfade + 6–8px upward shift; header/ticker persistent; no-op where unsupported.
+7. Scroll reveals: homepage sections only, IntersectionObserver, one-time, 12px fade-up. Never article bodies.
+8. Menu / theme toggle: fade+scale from origin; theme crossfade with no wrong-theme flash.
+
+### Guardrails
+
+- Never animate, delay, or hide LCP (H1 + hero widget render immediately).
+- `prefers-reduced-motion`: no translate/scale; opacity-only; static numbers.
+- CSS-first. If a library is needed: Motion + `LazyMotion` + `domAnimation`, only on homepage / tracker / tools. Report added JS size. Never on articles.
+- No autoplay video or looping background animation.
+- Targets unchanged: LCP &lt; 2.5s, CLS &lt; 0.1, INP &lt; 200ms (throttled mobile).
+- Re-run crawl diff: titles, H1s, canonicals, links, JSON-LD identical to production.
+- Deliver preview screenshots/GIFs + Lighthouse before/after for home, one article, one hub, `/charts`.
+
+### Already in preview (hero experiment)
+
+- Hero layout ~70% copy / ~30% widget on desktop.
+- Colorful fee-level widget with live pulse ring.
+- Number flash on value change; tab-hidden polling pause; widget skeletons.
+- H1 and widget are **not** entrance-delayed (LCP-safe).
+
+**Approve MOTION section to continue the full pass**, or request changes to the hero experiment first.
+
+---
+
 ## Approval gate
 
 Reply with approval (and answers to open questions if possible). I will not write redesign code until you approve this `DESIGN.md`.

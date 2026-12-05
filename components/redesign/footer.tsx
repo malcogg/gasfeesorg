@@ -15,7 +15,10 @@ export function RedesignFooter() {
     <footer className="border-t border-line bg-surface">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 md:grid-cols-[1.2fr_1fr]">
         <div>
-          <p className="font-mono text-sm font-semibold tracking-[0.24em] uppercase">GasFees.org</p>
+          <p className="text-lg leading-none tracking-[-0.03em] text-foreground">
+            <span className="font-extrabold">gasfees</span>
+            <span className="font-bold">.org</span>
+          </p>
           <p className="mt-3 max-w-md text-sm leading-6 text-muted">
             Blockchain transaction cost intelligence — live fees, estimates, and practical guides.
           </p>

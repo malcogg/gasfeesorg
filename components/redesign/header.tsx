@@ -42,8 +42,13 @@ export function RedesignHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-line/80 rd-glass">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3">
-        <Link href="/" className="font-mono text-sm font-semibold tracking-[0.28em] text-foreground uppercase">
-          GasFees
+        <Link
+          href="/"
+          className="text-[1.05rem] leading-none tracking-[-0.03em] text-foreground sm:text-lg"
+          aria-label="gasfees.org home"
+        >
+          <span className="font-extrabold">gasfees</span>
+          <span className="font-bold">.org</span>
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
