@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 const trustLinks = [
+  { href: "/methodology", label: "Methodology" },
   { href: "/editorial-policy", label: "Editorial policy" },
   { href: "/affiliate-disclosure", label: "Affiliate disclosure" },
   { href: "/about", label: "About" },
