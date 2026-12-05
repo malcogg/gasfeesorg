@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useEvmGasFees } from "@/hooks/use-evm-gas-fees";
+import { trackEvent } from "@/lib/analytics/events";
 import type { GasFeeQuote } from "@/lib/gas/types";
 
 type SortKey =
@@ -167,6 +168,7 @@ export function GasFeesTable() {
     calculatorNativeCost === null || !calculatorChain?.tokenPriceUsd ? null : calculatorNativeCost * calculatorChain.tokenPriceUsd;
 
   function onSort(nextKey: SortKey) {
+    trackEvent("tracker_interaction", { action: "sort", sort_key: nextKey });
     if (nextKey === sortKey) {
       setSortDirection((current) => (current === "asc" ? "desc" : "asc"));
       return;
@@ -174,6 +176,10 @@ export function GasFeesTable() {
 
     setSortKey(nextKey);
     setSortDirection(nextKey === "name" || nextKey === "symbol" ? "asc" : "asc");
+  }
+
+  function trackTracker(action: string, extra: Record<string, string | number | boolean> = {}) {
+    trackEvent("tracker_interaction", { action, ...extra });
   }
 
   const shellClass = lightMode
@@ -233,7 +239,13 @@ export function GasFeesTable() {
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={() => setPopularOnly((current) => !current)}
+                onClick={() => {
+                  setPopularOnly((current) => {
+                    const next = !current;
+                    trackTracker("filter_popular", { popular_only: next });
+                    return next;
+                  });
+                }}
                 className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
                   popularOnly
                     ? "border-cyan-300/30 bg-cyan-300/10 text-cyan-200"
@@ -246,7 +258,13 @@ export function GasFeesTable() {
               </button>
               <button
                 type="button"
-                onClick={() => setLightMode((current) => !current)}
+                onClick={() => {
+                  setLightMode((current) => {
+                    const next = !current;
+                    trackTracker("toggle_theme", { light_mode: next });
+                    return next;
+                  });
+                }}
                 className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition ${
                   lightMode ? "border-slate-200 text-slate-700" : "border-white/10 text-slate-300"
                 }`}
@@ -256,7 +274,10 @@ export function GasFeesTable() {
               </button>
               <button
                 type="button"
-                onClick={() => refetch()}
+                onClick={() => {
+                  trackTracker("refresh");
+                  void refetch();
+                }}
                 disabled={isFetching}
                 className="inline-flex items-center gap-2 rounded-full bg-cyan-300 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-200 disabled:cursor-not-allowed disabled:opacity-60"
               >
@@ -290,7 +311,11 @@ export function GasFeesTable() {
                 Chain
                 <select
                   value={calculatorChain?.chainId ?? calculatorChainId}
-                  onChange={(event) => setCalculatorChainId(Number(event.target.value))}
+                  onChange={(event) => {
+                    const nextId = Number(event.target.value);
+                    setCalculatorChainId(nextId);
+                    trackTracker("estimator_chain", { chain_id: nextId });
+                  }}
                   className={`mt-2 h-11 w-full rounded-xl border px-3 text-sm outline-none ${
                     lightMode ? "border-slate-200 bg-white text-slate-950" : "border-white/10 bg-slate-900 text-white"
                   }`}

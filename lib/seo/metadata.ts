@@ -8,6 +8,7 @@ type PageMeta = {
   type?: "website" | "article";
   publishedAt?: string;
   updatedAt?: string;
+  image?: string;
 };
 
 export function buildMetadata({
@@ -17,8 +18,10 @@ export function buildMetadata({
   type = "website",
   publishedAt,
   updatedAt,
+  image,
 }: PageMeta): Metadata {
   const url = absoluteUrl(path);
+  const ogImage = absoluteUrl(image ?? "/og-default.png");
 
   return {
     title,
@@ -34,11 +37,13 @@ export function buildMetadata({
       type,
       publishedTime: publishedAt,
       modifiedTime: updatedAt,
+      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: [ogImage],
     },
   };
 }

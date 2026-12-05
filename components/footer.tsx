@@ -2,6 +2,7 @@ import Link from "next/link";
 
 const links = [
   { href: "/editorial-policy", label: "Editorial policy" },
+  { href: "/affiliate-disclosure", label: "Affiliate disclosure" },
   { href: "/privacy-policy", label: "Privacy" },
   { href: "/terms-of-service", label: "Terms" },
   { href: "/sitemap.xml", label: "Sitemap" },
@@ -28,6 +29,7 @@ export function Footer() {
       </div>
       <div className="border-t border-line px-5 py-4 text-center text-xs text-muted">
         Disclaimer: GasFees.org is informational only and does not provide financial advice.
+        Some links may be affiliates; see our affiliate disclosure.
       </div>
     </footer>
   );

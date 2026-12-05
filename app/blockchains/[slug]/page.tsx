@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContentCard } from "@/components/content-card";
 import { JsonLd } from "@/components/json-ld";
@@ -51,10 +52,29 @@ export default async function BlockchainPage({ params }: { params: Promise<{ slu
           <p className="mt-1 text-sm font-medium">{blockchain.feeModel}</p>
         </div>
         <div>
-          <p className="text-sm text-muted">Primary CTA</p>
-          <p className="mt-1 text-sm font-medium">Read guide, compare fees, then use tools.</p>
+          <p className="text-sm text-muted">Next step</p>
+          <p className="mt-1 text-sm font-medium">
+            Read a guide, then compare live fees on the{" "}
+            <Link href="/charts" className="underline" data-cta={`blockchain_${blockchain.slug}_tracker`}>
+              tracker
+            </Link>
+            .
+          </p>
         </div>
       </div>
+      <section className="mt-10 rounded-3xl border border-line bg-surface-alt p-6">
+        <h2 className="text-xl font-semibold">FAQ</h2>
+        <dl className="mt-4 space-y-4 text-sm leading-7">
+          <div>
+            <dt className="font-medium">How are {blockchain.name} gas fees paid?</dt>
+            <dd className="mt-1 text-muted">{blockchain.feeModel}</dd>
+          </div>
+          <div>
+            <dt className="font-medium">What type of chain is {blockchain.name}?</dt>
+            <dd className="mt-1 text-muted">{blockchain.chainType}</dd>
+          </div>
+        </dl>
+      </section>
       <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {relatedPosts.map((post) => (
           <ContentCard

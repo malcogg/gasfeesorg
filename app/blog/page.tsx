@@ -1,7 +1,7 @@
 import { ContentCard } from "@/components/content-card";
 import { PageShell } from "@/components/page-shell";
 import { SectionHeader } from "@/components/section-header";
-import { posts, topics } from "@/lib/content";
+import { indexablePosts, topics } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo/metadata";
 
 export const metadata = buildMetadata({
@@ -26,7 +26,7 @@ export default function BlogPage() {
         ))}
       </div>
       <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {posts.map((post) => (
+        {indexablePosts.map((post) => (
           <ContentCard
             key={post.slug}
             eyebrow={post.categories[0] ?? "Guide"}

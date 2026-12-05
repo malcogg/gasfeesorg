@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "start": "next start",
     "lint": "eslint",
+    "content:chain-drafts": "node scripts/content/generate-chain-drafts.mjs",
     "wp:import": "node scripts/wordpress/import.mjs",
     "wp:validate": "node scripts/wordpress/validate.mjs"
   },

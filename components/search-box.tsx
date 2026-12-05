@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import { trackEvent } from "@/lib/analytics/events";
 
 export function SearchBox({
   defaultValue = "",
@@ -16,6 +17,10 @@ export function SearchBox({
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const value = query.trim();
+    trackEvent("search_submit", {
+      query: value || "(empty)",
+      placement: large ? "home_hero" : "search_box",
+    });
     router.push(value ? `/search?q=${encodeURIComponent(value)}` : "/search");
   }
 

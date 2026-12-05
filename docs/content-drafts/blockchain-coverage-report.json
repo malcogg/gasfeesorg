@@ -1,0 +1,448 @@
+{
+  "generatedAt": "2026-04-26T01:55:51.582Z",
+  "summary": {
+    "totalChains": 14,
+    "covered": 5,
+    "partial": 0,
+    "missing": 9,
+    "draftsGenerated": 9
+  },
+  "chains": [
+    {
+      "name": "Linea",
+      "slug": "linea",
+      "chainId": 59144,
+      "nativeToken": "ETH",
+      "ecosystem": "Ethereum Layer 2",
+      "feeModel": "EVM gas paid in ETH, with Layer 2 execution costs and Ethereum data costs.",
+      "explorerUrl": "https://lineascan.build",
+      "priority": "high",
+      "status": "draft-ready",
+      "angles": [
+        "Ethereum L2 fees",
+        "MetaMask ecosystem",
+        "low-cost DeFi transactions"
+      ],
+      "relatedChains": [
+        "ethereum",
+        "base",
+        "arbitrum",
+        "optimism",
+        "scroll"
+      ],
+      "coverage": {
+        "status": "missing",
+        "confidence": "high",
+        "matches": []
+      },
+      "recommendedAction": "draft",
+      "draftPath": "docs/content-drafts/blockchains/what-are-linea-gas-fees.md"
+    },
+    {
+      "name": "zkSync Era",
+      "slug": "zksync-era",
+      "chainId": 324,
+      "nativeToken": "ETH",
+      "ecosystem": "Ethereum ZK rollup",
+      "feeModel": "EVM-compatible rollup fees paid in ETH, shaped by execution and proof/data costs.",
+      "explorerUrl": "https://era.zksync.network",
+      "priority": "high",
+      "status": "draft-ready",
+      "angles": [
+        "ZK rollup fees",
+        "account abstraction",
+        "Ethereum scaling"
+      ],
+      "relatedChains": [
+        "ethereum",
+        "scroll",
+        "polygon-zkevm",
+        "linea"
+      ],
+      "coverage": {
+        "status": "missing",
+        "confidence": "high",
+        "matches": []
+      },
+      "recommendedAction": "draft",
+      "draftPath": "docs/content-drafts/blockchains/what-are-zksync-era-gas-fees.md"
+    },
+    {
+      "name": "Mantle",
+      "slug": "mantle",
+      "chainId": 5000,
+      "nativeToken": "MNT",
+      "ecosystem": "Ethereum Layer 2",
+      "feeModel": "Layer 2 EVM fees paid in MNT, with execution and data availability components.",
+      "explorerUrl": "https://mantlescan.xyz",
+      "priority": "high",
+      "status": "draft-ready",
+      "angles": [
+        "MNT gas token",
+        "modular data availability",
+        "lower-cost DeFi"
+      ],
+      "relatedChains": [
+        "ethereum",
+        "arbitrum",
+        "base",
+        "optimism"
+      ],
+      "coverage": {
+        "status": "missing",
+        "confidence": "high",
+        "matches": []
+      },
+      "recommendedAction": "draft",
+      "draftPath": "docs/content-drafts/blockchains/what-are-mantle-gas-fees.md"
+    },
+    {
+      "name": "Blast",
+      "slug": "blast",
+      "chainId": 81457,
+      "nativeToken": "ETH",
+      "ecosystem": "Ethereum Layer 2",
+      "feeModel": "EVM Layer 2 fees paid in ETH, with costs varying by execution and settlement demand.",
+      "explorerUrl": "https://blastscan.io",
+      "priority": "high",
+      "status": "draft-ready",
+      "angles": [
+        "ETH gas token",
+        "Layer 2 app activity",
+        "NFT and DeFi costs"
+      ],
+      "relatedChains": [
+        "ethereum",
+        "base",
+        "arbitrum",
+        "optimism"
+      ],
+      "coverage": {
+        "status": "missing",
+        "confidence": "high",
+        "matches": []
+      },
+      "recommendedAction": "draft",
+      "draftPath": "docs/content-drafts/blockchains/what-are-blast-gas-fees.md"
+    },
+    {
+      "name": "Berachain",
+      "slug": "berachain",
+      "chainId": 80094,
+      "nativeToken": "BERA",
+      "ecosystem": "EVM-compatible Layer 1",
+      "feeModel": "EVM-style gas paid in BERA for transfers, swaps, and smart contract execution.",
+      "explorerUrl": "https://berascan.com",
+      "priority": "high",
+      "status": "draft-ready",
+      "angles": [
+        "BERA gas token",
+        "EVM-compatible Layer 1",
+        "DeFi transaction costs"
+      ],
+      "relatedChains": [
+        "ethereum",
+        "avalanche",
+        "bnb-smart-chain",
+        "sonic"
+      ],
+      "coverage": {
+        "status": "missing",
+        "confidence": "high",
+        "matches": []
+      },
+      "recommendedAction": "draft",
+      "draftPath": "docs/content-drafts/blockchains/what-are-berachain-gas-fees.md"
+    },
+    {
+      "name": "Sonic",
+      "slug": "sonic",
+      "chainId": 146,
+      "nativeToken": "S",
+      "ecosystem": "EVM-compatible Layer 1",
+      "feeModel": "EVM-style gas paid in S, with fast finality and fees tied to network demand.",
+      "explorerUrl": "https://sonicscan.org",
+      "priority": "high",
+      "status": "draft-ready",
+      "angles": [
+        "S gas token",
+        "Fantom migration",
+        "fast EVM transactions"
+      ],
+      "relatedChains": [
+        "fantom",
+        "ethereum",
+        "avalanche",
+        "berachain"
+      ],
+      "coverage": {
+        "status": "missing",
+        "confidence": "high",
+        "matches": []
+      },
+      "recommendedAction": "draft",
+      "draftPath": "docs/content-drafts/blockchains/what-are-sonic-gas-fees.md"
+    },
+    {
+      "name": "Unichain",
+      "slug": "unichain",
+      "chainId": 130,
+      "nativeToken": "ETH",
+      "ecosystem": "Ethereum Layer 2",
+      "feeModel": "EVM Layer 2 gas paid in ETH, designed around DeFi and exchange activity.",
+      "explorerUrl": "https://uniscan.xyz",
+      "priority": "high",
+      "status": "draft-ready",
+      "angles": [
+        "Uniswap ecosystem",
+        "swap costs",
+        "Ethereum L2 DeFi"
+      ],
+      "relatedChains": [
+        "ethereum",
+        "base",
+        "arbitrum",
+        "optimism"
+      ],
+      "coverage": {
+        "status": "missing",
+        "confidence": "high",
+        "matches": []
+      },
+      "recommendedAction": "draft",
+      "draftPath": "docs/content-drafts/blockchains/what-are-unichain-gas-fees.md"
+    },
+    {
+      "name": "World Chain",
+      "slug": "world-chain",
+      "chainId": 480,
+      "nativeToken": "ETH",
+      "ecosystem": "Ethereum Layer 2",
+      "feeModel": "EVM Layer 2 gas paid in ETH, with fees shaped by app usage and Ethereum settlement costs.",
+      "explorerUrl": "https://worldscan.org",
+      "priority": "high",
+      "status": "draft-ready",
+      "angles": [
+        "World app ecosystem",
+        "consumer transactions",
+        "Layer 2 fees"
+      ],
+      "relatedChains": [
+        "ethereum",
+        "base",
+        "optimism",
+        "celo"
+      ],
+      "coverage": {
+        "status": "missing",
+        "confidence": "high",
+        "matches": []
+      },
+      "recommendedAction": "draft",
+      "draftPath": "docs/content-drafts/blockchains/what-are-world-chain-gas-fees.md"
+    },
+    {
+      "name": "opBNB",
+      "slug": "opbnb",
+      "chainId": 204,
+      "nativeToken": "BNB",
+      "ecosystem": "BNB Chain Layer 2",
+      "feeModel": "EVM Layer 2 gas paid in BNB, optimized for lower-cost BNB Chain transactions.",
+      "explorerUrl": "https://opbnb.bscscan.com",
+      "priority": "high",
+      "status": "draft-ready",
+      "angles": [
+        "BNB gas token",
+        "BNB Chain scaling",
+        "low-cost transfers"
+      ],
+      "relatedChains": [
+        "bnb-smart-chain",
+        "polygon",
+        "base",
+        "arbitrum"
+      ],
+      "coverage": {
+        "status": "missing",
+        "confidence": "high",
+        "matches": []
+      },
+      "recommendedAction": "draft",
+      "draftPath": "docs/content-drafts/blockchains/what-are-opbnb-gas-fees.md"
+    },
+    {
+      "name": "BNB Smart Chain",
+      "slug": "bnb-smart-chain",
+      "chainId": 56,
+      "nativeToken": "BNB",
+      "ecosystem": "EVM-compatible Layer 1",
+      "feeModel": "EVM gas paid in BNB for transfers and smart contract execution.",
+      "explorerUrl": "https://bscscan.com",
+      "priority": "medium",
+      "status": "covered-check",
+      "angles": [
+        "BNB gas token",
+        "low-cost DeFi",
+        "Ethereum alternative"
+      ],
+      "relatedChains": [
+        "ethereum",
+        "polygon",
+        "opbnb"
+      ],
+      "coverage": {
+        "status": "covered",
+        "confidence": "medium",
+        "matches": [
+          {
+            "title": "Comparing Gas Fees: Ethereum vs. Binance Smart Chain",
+            "slug": "comparing-gas-fees-ethereum-vs-binance-smart-chain"
+          }
+        ]
+      },
+      "recommendedAction": "refresh-or-link",
+      "draftPath": null
+    },
+    {
+      "name": "Base",
+      "slug": "base",
+      "chainId": 8453,
+      "nativeToken": "ETH",
+      "ecosystem": "Ethereum Layer 2",
+      "feeModel": "Layer 2 execution cost plus Ethereum settlement-related costs, paid in ETH.",
+      "explorerUrl": "https://basescan.org",
+      "priority": "medium",
+      "status": "covered-check",
+      "angles": [
+        "Coinbase ecosystem",
+        "ETH gas token",
+        "consumer apps"
+      ],
+      "relatedChains": [
+        "ethereum",
+        "arbitrum",
+        "optimism",
+        "linea"
+      ],
+      "coverage": {
+        "status": "covered",
+        "confidence": "medium",
+        "matches": [
+          {
+            "title": "What Are Base Gas Fees?",
+            "slug": "what-are-base-gas-fees"
+          }
+        ]
+      },
+      "recommendedAction": "refresh-or-link",
+      "draftPath": null
+    },
+    {
+      "name": "Arbitrum One",
+      "slug": "arbitrum-one",
+      "chainId": 42161,
+      "nativeToken": "ETH",
+      "ecosystem": "Ethereum optimistic rollup",
+      "feeModel": "Rollup execution fees plus data availability costs, paid in ETH.",
+      "explorerUrl": "https://arbiscan.io",
+      "priority": "medium",
+      "status": "covered-check",
+      "angles": [
+        "rollup fees",
+        "DeFi activity",
+        "Ethereum scaling"
+      ],
+      "relatedChains": [
+        "ethereum",
+        "base",
+        "optimism"
+      ],
+      "coverage": {
+        "status": "covered",
+        "confidence": "medium",
+        "matches": [
+          {
+            "title": "What Are Arbitrum Nova Gas Fees?",
+            "slug": "arbitrum-nova-gas-fees"
+          },
+          {
+            "title": "What Are Arbitrum Gas Fees?",
+            "slug": "what-are-arbitrum-gas-fees"
+          }
+        ]
+      },
+      "recommendedAction": "refresh-or-link",
+      "draftPath": null
+    },
+    {
+      "name": "Optimism",
+      "slug": "optimism",
+      "chainId": 10,
+      "nativeToken": "ETH",
+      "ecosystem": "Ethereum optimistic rollup",
+      "feeModel": "Layer 2 execution fees and L1 data fees, paid in ETH.",
+      "explorerUrl": "https://optimistic.etherscan.io",
+      "priority": "medium",
+      "status": "covered-check",
+      "angles": [
+        "OP Stack",
+        "rollup fees",
+        "ETH gas token"
+      ],
+      "relatedChains": [
+        "ethereum",
+        "base",
+        "arbitrum"
+      ],
+      "coverage": {
+        "status": "covered",
+        "confidence": "medium",
+        "matches": [
+          {
+            "title": "What Are Optimism Gas Fees?",
+            "slug": "what-are-optimism-gas-fees"
+          }
+        ]
+      },
+      "recommendedAction": "refresh-or-link",
+      "draftPath": null
+    },
+    {
+      "name": "Polygon",
+      "slug": "polygon",
+      "chainId": 137,
+      "nativeToken": "POL",
+      "ecosystem": "EVM scaling network",
+      "feeModel": "EVM-style gas paid in POL for transfers and app interactions.",
+      "explorerUrl": "https://polygonscan.com",
+      "priority": "medium",
+      "status": "covered-check",
+      "angles": [
+        "POL gas token",
+        "low-cost NFTs",
+        "gaming transactions"
+      ],
+      "relatedChains": [
+        "ethereum",
+        "base",
+        "bnb-smart-chain"
+      ],
+      "coverage": {
+        "status": "covered",
+        "confidence": "medium",
+        "matches": [
+          {
+            "title": "What Are Polygon zkEVM Gas Fees?",
+            "slug": "what-are-polygon-zkevm-gas-fees"
+          },
+          {
+            "title": "What Are Polygon Gas Fees?",
+            "slug": "what-are-polygon-gas-fees"
+          }
+        ]
+      },
+      "recommendedAction": "refresh-or-link",
+      "draftPath": null
+    }
+  ]
+}
