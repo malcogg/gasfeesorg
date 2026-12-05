@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { authors } from "@/content/authors";
 import { blockchains, indexablePosts, topics, tools } from "@/lib/content";
 import { absoluteUrl } from "@/lib/site";
 
@@ -25,6 +26,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date("2026-12-05"),
       changeFrequency: "weekly" as const,
       priority: route === "" ? 1 : 0.7,
+    })),
+    ...Object.values(authors).map((author) => ({
+      url: absoluteUrl(`/authors/${author.slug}`),
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
     })),
     ...indexablePosts.map((post) => ({
       url: absoluteUrl(`/${post.slug}`),

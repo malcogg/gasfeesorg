@@ -3,6 +3,7 @@ import wordpressPosts from "@/docs/migration/import/wordpress-posts.json";
 import wordpressTags from "@/docs/migration/import/wordpress-tags.json";
 import { chainPosts } from "@/content/chain-posts";
 import { findAffiliatePartnerByUrl } from "@/content/affiliates";
+import { defaultAuthor } from "@/content/authors";
 import { TREZOR_AFFILIATE_HREF } from "@/content/trezor-offer";
 import { resolveLegacyInternalPath } from "@/content/link-rewrites";
 import { postSchema, type Post } from "@/lib/content/schemas";
@@ -154,7 +155,7 @@ const importedPosts = (wordpressPosts as ImportedPost[]).map((post) => {
     image: extractFirstImage(rewrittenHtml),
     publishedAt: post.publishedAt,
     updatedAt: post.updatedAt,
-    author: "Mr. GasMan",
+    author: defaultAuthor.name,
     categories: termNames(post.categories, categoryNames),
     tags: termNames(post.tags, tagNames),
     related: [],

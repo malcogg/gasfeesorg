@@ -1,4 +1,5 @@
 import chainRegistry from "@/content/blockchain-content-registry.json";
+import { defaultAuthor } from "@/content/authors";
 import { postSchema, type Post } from "@/lib/content/schemas";
 
 type ChainRegistryItem = {
@@ -127,7 +128,7 @@ export const chainPosts: Post[] = publishedChains.map((chain) =>
     html: htmlFor(chain),
     publishedAt: "2026-04-25",
     updatedAt: "2026-12-05",
-    author: "Mr. GasMan",
+    author: defaultAuthor.name,
     categories: [chain.ecosystem, "Gas Fees"],
     tags: [chain.slug, chain.nativeToken.toLowerCase(), "gas fees", "blockchain fees"],
     related: [

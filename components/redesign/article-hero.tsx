@@ -1,9 +1,6 @@
 import Link from "next/link";
 import { ContentImage } from "@/components/content-image";
-
-const AUTHOR_AVATARS: Record<string, string> = {
-  "Mr. GasMan": "/authors/mr-gasman.svg",
-};
+import { getAuthor } from "@/content/authors";
 
 export function ArticleHero({
   title,
@@ -20,7 +17,8 @@ export function ArticleHero({
   updatedAt: string;
   image?: { src: string; alt?: string };
 }) {
-  const avatar = AUTHOR_AVATARS[author] ?? "/authors/mr-gasman.svg";
+  const authorProfile = getAuthor(author);
+  const avatar = authorProfile.avatarSrc;
   const eyebrow = categories[0] ?? "Guide";
 
   return (
@@ -58,13 +56,21 @@ export function ArticleHero({
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={avatar}
-                  alt={author}
+                  alt={authorProfile.name}
                   width={48}
                   height={48}
-                  className="h-12 w-12 rounded-full border border-white/25 object-cover"
+                  className="h-12 w-12 rounded-full border border-white/25 object-cover object-center"
                 />
                 <div>
-                  <p className="text-sm font-semibold text-white">By {author}</p>
+                  <p className="text-sm font-semibold text-white">
+                    By{" "}
+                    <Link
+                      href={`/authors/${authorProfile.slug}`}
+                      className="underline decoration-white/40 underline-offset-4 hover:decoration-white"
+                    >
+                      {authorProfile.name}
+                    </Link>
+                  </p>
                   <p className="text-xs text-white/65">Updated {updatedAt}</p>
                 </div>
               </div>

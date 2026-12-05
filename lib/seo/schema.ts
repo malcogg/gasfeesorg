@@ -1,3 +1,4 @@
+import { getAuthor } from "@/content/authors";
 import type { Post } from "@/lib/content/schemas";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
@@ -26,6 +27,8 @@ export function organizationSchema() {
 }
 
 export function articleSchema(post: Post) {
+  const author = getAuthor(post.author);
+
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -35,7 +38,9 @@ export function articleSchema(post: Post) {
     dateModified: post.updatedAt,
     author: {
       "@type": "Person",
-      name: post.author,
+      name: author.name,
+      image: absoluteUrl(author.avatarSrc),
+      url: absoluteUrl(`/authors/${author.slug}`),
     },
     publisher: {
       "@type": "Organization",
