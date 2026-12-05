@@ -87,8 +87,6 @@ export const legacyPageDestinations: Record<string, string> = {
   "contributors": "/about",
   "gas-fees-chart": "/charts",
   "aptos-gas-fees-calculator-advanced": "/tools/aptos-gas-fee-calculator",
-  "glossary": "/glossary",
-  "terms-of-service": "/terms-of-service",
 };
 
 export const tagPathDestinations: Record<string, string> = {

@@ -10,7 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/topics",
     "/blockchains",
     "/tools",
-    "/charts",
     "/glossary",
     "/about",
     "/methodology",
