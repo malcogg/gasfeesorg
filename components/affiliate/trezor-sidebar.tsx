@@ -1,13 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { AffiliateLink } from "@/components/affiliate/affiliate-link";
 import { trezorOffer } from "@/content/trezor-offer";
 
 export function TrezorSidebar({ className = "" }: { className?: string }) {
-  const [bannerFailed, setBannerFailed] = useState(false);
-
   return (
     <aside
       className={`rd-card sticky top-24 overflow-hidden ${className}`.trim()}
@@ -19,30 +16,16 @@ export function TrezorSidebar({ className = "" }: { className?: string }) {
         placement="article_sidebar_banner"
         className="block overflow-hidden"
       >
-        {bannerFailed ? (
-          <div className="flex aspect-[9/16] max-h-[22rem] flex-col justify-between bg-[linear-gradient(160deg,#111_0%,#1a2433_45%,#0b3b36_100%)] p-5 text-white">
-            <p className="font-mono text-[0.65rem] tracking-[0.18em] uppercase opacity-70">
-              {trezorOffer.saleLabel}
-            </p>
-            <div>
-              <p className="text-2xl font-semibold tracking-tight">{trezorOffer.productName}</p>
-              <p className="mt-2 text-sm opacity-80">{trezorOffer.variant}</p>
-            </div>
-          </div>
-        ) : (
-          // Affiliate CDN creative — next/image not used for offer creatives.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={trezorOffer.bannerSrc}
-            alt={`${trezorOffer.productName} — ${trezorOffer.saleLabel}`}
-            width={trezorOffer.bannerWidth}
-            height={trezorOffer.bannerHeight}
-            className="max-h-[22rem] w-full object-cover object-top"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            onError={() => setBannerFailed(true)}
-          />
-        )}
+        {/* Local affiliate creative */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={trezorOffer.bannerSrc}
+          alt="Trezor Black Friday sale — up to 40% off hardware wallets"
+          width={trezorOffer.bannerWidth}
+          height={trezorOffer.bannerHeight}
+          className="max-h-[22rem] w-full object-cover object-top"
+          loading="lazy"
+        />
       </AffiliateLink>
 
       {/* Tracking pixel */}
@@ -67,7 +50,7 @@ export function TrezorSidebar({ className = "" }: { className?: string }) {
           <p className="mt-1 text-sm text-muted">{trezorOffer.variant}</p>
         </div>
 
-        <div className="flex items-end gap-2">
+        <div className="flex flex-wrap items-end gap-2">
           <p className="font-mono text-3xl font-semibold tabular-nums text-foreground">
             ${trezorOffer.priceUsd}
           </p>
@@ -82,9 +65,7 @@ export function TrezorSidebar({ className = "" }: { className?: string }) {
           <span className="text-[color:var(--gas-med)]" aria-hidden>
             ★★★★★
           </span>
-          <span className="text-muted">
-            {trezorOffer.reviewCount} reviews
-          </span>
+          <span className="text-muted">{trezorOffer.reviewCount} reviews</span>
         </div>
         <p className="text-xs text-muted">{trezorOffer.reviewSource}</p>
 

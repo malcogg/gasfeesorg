@@ -72,6 +72,22 @@ export function postsForBlockchain(slug: string) {
   return [...new Map([...featured, ...related].map((post) => [post.slug, post])).values()];
 }
 
+/** Suggest other chain fee guides for article sidebars / related blocks. */
+export function relatedChainGuides(currentSlug: string, limit = 8) {
+  const chainGuides = indexablePosts.filter(
+    (post) => post.slug !== currentSlug && /^what-are-.+-gas-fees$/.test(post.slug),
+  );
+  const extras = indexablePosts.filter(
+    (post) =>
+      post.slug !== currentSlug &&
+      !chainGuides.some((guide) => guide.slug === post.slug) &&
+      (post.categories.some((category) => /layer|ethereum|gas|blockchain/i.test(category)) ||
+        /gas|fee|transfer|gwei|rollup/i.test(post.slug)),
+  );
+
+  return [...chainGuides, ...extras].slice(0, limit);
+}
+
 export function getSearchDocuments() {
   return [
     ...indexablePosts.map((post) => ({

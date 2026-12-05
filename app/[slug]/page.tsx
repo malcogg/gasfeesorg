@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/json-ld";
 import { ArticleHero } from "@/components/redesign/article-hero";
 import { articleContainsAffiliateLinks } from "@/content/posts";
 import { isGoneSlug } from "@/content/gone";
-import { getPost, indexablePosts, postsForSlugs } from "@/lib/content";
+import { getPost, indexablePosts, postsForSlugs, relatedChainGuides } from "@/lib/content";
 import { isRedesignEnabled } from "@/lib/redesign/flag";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { articleSchema, breadcrumbSchema } from "@/lib/seo/schema";
@@ -49,6 +49,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   if (!post || post.cleanupStatus === "cleanup" || post.cleanupStatus === "noindex") notFound();
 
   const relatedPosts = postsForSlugs(post.related).slice(0, 3);
+  const suggestedGuides = relatedChainGuides(post.slug, 8);
   const showAffiliateDisclosure = articleContainsAffiliateLinks(post);
   const redesign = isRedesignEnabled();
 
@@ -76,33 +77,45 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-12">
           <div className="min-w-0">
-            <AffiliateDisclosure detail="This page includes an affiliate offer for Trezor hardware wallets. We may earn a commission if you buy through our link." />
-
             <div
-              className="wordpress-content mt-8 border-y border-line py-10"
+              className="wordpress-content border-y border-line py-10"
               dangerouslySetInnerHTML={{ __html: post.html }}
             />
 
-            <aside className="mt-10 rounded-[16px] border border-line bg-surface-alt p-6">
-              <h2 className="text-xl font-semibold text-foreground">Related reading</h2>
-              <div className="mt-4 grid gap-3">
-                {relatedPosts.length ? (
-                  relatedPosts.map((related) => (
-                    <Link
-                      key={related.slug}
-                      href={`/${related.slug}`}
-                      className="font-medium text-foreground underline underline-offset-4"
-                    >
-                      {related.title}
-                    </Link>
-                  ))
-                ) : (
-                  <Link href="/blog" className="font-medium text-foreground underline underline-offset-4">
-                    Browse all guides
+            <aside className="mt-10">
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <p className="font-mono text-xs font-semibold tracking-[0.2em] text-muted uppercase">
+                    More chain guides
+                  </p>
+                  <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
+                    Compare fees on other networks
+                  </h2>
+                </div>
+                <Link href="/blockchains" className="text-sm font-medium text-foreground underline underline-offset-4">
+                  All blockchains
+                </Link>
+              </div>
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                {suggestedGuides.map((related) => (
+                  <Link
+                    key={related.slug}
+                    href={`/${related.slug}`}
+                    className="rounded-[16px] border border-line bg-surface p-4 transition duration-[var(--rd-dur-micro)] hover:-translate-y-0.5 hover:border-foreground"
+                  >
+                    <p className="font-mono text-[0.65rem] tracking-[0.14em] text-muted uppercase">
+                      {related.categories[0] ?? "Guide"}
+                    </p>
+                    <p className="mt-2 text-base font-semibold tracking-tight text-foreground">{related.title}</p>
+                    <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted">{related.excerpt}</p>
                   </Link>
-                )}
+                ))}
               </div>
             </aside>
+
+            <div className="mt-10">
+              <AffiliateDisclosure detail="This page includes an affiliate offer for Trezor hardware wallets. We may earn a commission if you buy through our link." />
+            </div>
           </div>
 
           <div className="lg:pb-16">
