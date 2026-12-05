@@ -644,53 +644,39 @@ html[data-redesign="true"] .rd-bar-fee-chip strong {
   }
 }
 
-/* Hero network RPC pill (bottom-right) — always capsule-round */
-html[data-redesign="true"] .rd-rpc-pill {
-  width: 100%;
-  max-width: 28rem;
+/* Hero network RPC strip — flat, single line, full RPC URL (no container) */
+html[data-redesign="true"] .rd-rpc-strip {
+  width: max-content;
+  max-width: min(42rem, 100%);
   margin-left: auto;
-  padding: 0.85rem 1.15rem 0.8rem;
-  border: 1px solid rgb(255 255 255 / 0.18);
-  border-radius: 999px;
-  background: rgb(18 18 18 / 0.72);
-  color: rgb(255 255 255 / 0.92);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 8px 28px rgb(0 0 0 / 0.28);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
 }
 
-html[data-redesign="true"][data-theme="light"] .rd-rpc-pill {
-  border: 1px solid rgb(15 23 42 / 0.1);
-  background: rgb(255 255 255 / 0.95);
-  color: var(--foreground);
-  box-shadow: 0 10px 28px rgb(15 23 42 / 0.12);
-}
-
-@media (max-width: 1023px) {
-  html[data-redesign="true"] .rd-rpc-pill {
-    max-width: none;
-    border-radius: 2rem; /* stay rounded when content wraps — never boxy 1.25rem */
-  }
-}
-
-html[data-redesign="true"] .rd-rpc-pill-row {
+html[data-redesign="true"] .rd-rpc-strip-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 0.55rem 0.85rem;
+  gap: 0.75rem 1.1rem;
 }
 
-html[data-redesign="true"] .rd-rpc-pill-field {
+html[data-redesign="true"] .rd-rpc-field {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+html[data-redesign="true"] .rd-rpc-field-rpc {
+  flex: 0 1 auto;
   min-width: 0;
 }
 
-html[data-redesign="true"] .rd-rpc-pill-field-rpc {
-  flex: 1 1 9rem;
-}
-
-html[data-redesign="true"] .rd-rpc-pill .rd-rpc-k {
+html[data-redesign="true"] .rd-rpc-strip .rd-rpc-k {
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 0.58rem;
   font-weight: 650;
@@ -699,50 +685,63 @@ html[data-redesign="true"] .rd-rpc-pill .rd-rpc-k {
   color: rgb(255 255 255 / 0.55);
 }
 
-html[data-redesign="true"][data-theme="light"] .rd-rpc-pill .rd-rpc-k {
+html[data-redesign="true"][data-theme="light"] .rd-rpc-strip .rd-rpc-k {
   color: var(--muted);
 }
 
-html[data-redesign="true"] .rd-rpc-pill .rd-rpc-v {
+html[data-redesign="true"] .rd-rpc-strip .rd-rpc-v {
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 0.75rem;
   color: rgb(255 255 255 / 0.95);
 }
 
-html[data-redesign="true"][data-theme="light"] .rd-rpc-pill .rd-rpc-v {
+html[data-redesign="true"][data-theme="light"] .rd-rpc-strip .rd-rpc-v {
   color: var(--foreground);
 }
 
-html[data-redesign="true"] .rd-rpc-pill .rd-rpc-v-ellipsis {
-  overflow: hidden;
-  text-overflow: ellipsis;
+html[data-redesign="true"] .rd-rpc-strip .rd-rpc-v-full {
   white-space: nowrap;
-  max-width: min(11rem, 42vw);
+  overflow: visible;
+  text-overflow: clip;
+  max-width: none;
 }
 
-html[data-redesign="true"] .rd-rpc-pill .rd-rpc-explorer {
-  margin-left: auto;
+html[data-redesign="true"] .rd-rpc-strip .rd-rpc-explorer {
+  flex: 0 0 auto;
   font-size: 0.75rem;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
   color: rgb(255 255 255 / 0.9);
+  white-space: nowrap;
 }
 
-html[data-redesign="true"][data-theme="light"] .rd-rpc-pill .rd-rpc-explorer {
+html[data-redesign="true"][data-theme="light"] .rd-rpc-strip .rd-rpc-explorer {
   color: var(--foreground);
 }
 
-html[data-redesign="true"] .rd-rpc-pill .rd-rpc-note {
-  margin: 0.45rem 0 0;
-  padding: 0 0.15rem;
+html[data-redesign="true"] .rd-rpc-strip .rd-rpc-note {
+  margin: 0.4rem 0 0;
+  padding: 0;
   font-size: 0.65rem;
   line-height: 1.4;
   color: rgb(255 255 255 / 0.55);
 }
 
-html[data-redesign="true"][data-theme="light"] .rd-rpc-pill .rd-rpc-note {
+html[data-redesign="true"][data-theme="light"] .rd-rpc-strip .rd-rpc-note {
   color: var(--muted);
+}
+
+@media (max-width: 1023px) {
+  html[data-redesign="true"] .rd-rpc-strip {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+  }
+
+  html[data-redesign="true"] .rd-rpc-strip-row {
+    flex-wrap: wrap;
+  }
 }
 
 html[data-redesign="true"] .rd-copy-btn {

@@ -1,27 +1,25 @@
 import { CopyButton } from "@/components/ui/copy-button";
 import type { ChainNetworkInfo } from "@/content/chain-networks";
 
-/** Compact network pill for article heroes (bottom-right). */
+/** Flat network details for article heroes — no container, single line, full RPC URL. */
 export function ChainRpcStrip({ network }: { network: ChainNetworkInfo }) {
   const rpc = network.publicRpcUrls[0];
   if (!rpc) return null;
 
   return (
-    <section className="rd-rpc-pill" aria-label={`${network.name} network details`}>
-      <div className="rd-rpc-pill-row">
-        <div className="rd-rpc-pill-field">
+    <section className="rd-rpc-strip" aria-label={`${network.name} network details`}>
+      <div className="rd-rpc-strip-row">
+        <div className="rd-rpc-field">
           <span className="rd-rpc-k">Chain ID</span>
           <code className="rd-rpc-v">{network.chainId}</code>
           <CopyButton value={String(network.chainId)} label="Copy chain ID" variant="icon" />
         </div>
-        <div className="rd-rpc-pill-field rd-rpc-pill-field-rpc">
+        <div className="rd-rpc-field rd-rpc-field-rpc">
           <span className="rd-rpc-k">RPC</span>
-          <code className="rd-rpc-v rd-rpc-v-ellipsis" title={rpc}>
-            {rpc}
-          </code>
+          <code className="rd-rpc-v rd-rpc-v-full">{rpc}</code>
           <CopyButton value={rpc} label="Copy RPC URL" variant="icon" />
         </div>
-        <div className="rd-rpc-pill-field">
+        <div className="rd-rpc-field">
           <span className="rd-rpc-k">Symbol</span>
           <code className="rd-rpc-v">{network.symbol}</code>
         </div>
