@@ -36,8 +36,9 @@ function extract(html) {
       [...html.matchAll(/href=["']([^"']+)["']/gi)]
         .map((m) => m[1])
         .filter((href) => href.startsWith("/") && !href.startsWith("//"))
-        .map((href) => href.split("#")[0])
-        .filter(Boolean)
+        .map((href) => href.split("#")[0].split("?")[0])
+        // Ignore build assets — hashes/query params differ between local and Vercel
+        .filter((href) => href && !href.startsWith("/_next/") && href !== "/favicon.ico")
         .sort(),
     ),
   ];
