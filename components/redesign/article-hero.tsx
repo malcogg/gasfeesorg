@@ -27,8 +27,8 @@ export function ArticleHero({
   const eyebrow = categories[0] ?? "Guide";
 
   return (
-    <header className="relative isolate overflow-hidden border-b border-line">
-      <div className="relative min-h-[56vh] w-full md:min-h-[62vh]">
+    <header className="rd-article-hero relative isolate overflow-hidden border-b border-line">
+      <div className="rd-article-hero-stage relative min-h-[56vh] w-full md:min-h-[62vh]">
         {/* Sentinel for ArticleScrollBar — when the hero top exits, show the fixed bar */}
         <div id="rd-article-hero-end" className="pointer-events-none absolute inset-x-0 top-0 h-px" aria-hidden />
         <ContentImage
@@ -40,22 +40,19 @@ export function ArticleHero({
           priority
           fullBleed
         />
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/20"
-          aria-hidden
-        />
+        <div className="rd-article-hero-veil absolute inset-0" aria-hidden />
 
         <div className="absolute inset-x-0 bottom-0">
           <div className="mx-auto max-w-7xl px-5 pb-10 pt-24 md:pb-12">
             <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
               <div className="min-w-0 max-w-3xl flex-1">
-                <p className="font-mono text-xs font-semibold tracking-[0.22em] text-white/70 uppercase">
+                <p className="rd-article-hero-eyebrow font-mono text-xs font-semibold tracking-[0.22em] uppercase">
                   {categories.join(" / ") || "Guide"}
                 </p>
-                <h1 className="mt-4 text-4xl font-semibold tracking-[-0.045em] text-white sm:text-5xl md:text-6xl">
+                <h1 className="rd-article-hero-title mt-4 text-4xl font-semibold tracking-[-0.045em] sm:text-5xl md:text-6xl">
                   {title}
                 </h1>
-                <p className="mt-5 text-base leading-7 text-white/75 md:text-lg md:leading-8">
+                <p className="rd-article-hero-excerpt mt-5 text-base leading-7 md:text-lg md:leading-8">
                   {excerpt}
                 </p>
                 {feeChip ? <div className="mt-4">{feeChip}</div> : null}
@@ -69,25 +66,19 @@ export function ArticleHero({
                       alt={authorProfile.name}
                       width={48}
                       height={48}
-                      className="h-12 w-12 rounded-full border border-white/25 object-cover object-center"
+                      className="rd-article-hero-avatar h-12 w-12 rounded-full object-cover object-center"
                     />
                     <div>
-                      <p className="text-sm font-semibold text-white">
+                      <p className="rd-article-hero-byline text-sm font-semibold">
                         By{" "}
-                        <Link
-                          href={`/authors/${authorProfile.slug}`}
-                          className="underline decoration-white/40 underline-offset-4 hover:decoration-white"
-                        >
+                        <Link href={`/authors/${authorProfile.slug}`} className="rd-article-hero-link">
                           {authorProfile.name}
                         </Link>
                       </p>
-                      <p className="text-xs text-white/65">Updated {updatedAt}</p>
+                      <p className="rd-article-hero-meta text-xs">Updated {updatedAt}</p>
                     </div>
                   </div>
-                  <Link
-                    href="/editorial-policy"
-                    className="text-sm text-white/75 underline underline-offset-4 hover:text-white"
-                  >
+                  <Link href="/editorial-policy" className="rd-article-hero-policy text-sm">
                     Editorial policy
                   </Link>
                 </div>
