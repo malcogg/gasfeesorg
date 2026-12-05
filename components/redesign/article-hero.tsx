@@ -3,6 +3,20 @@ import type { ReactNode } from "react";
 import { ContentImage } from "@/components/content-image";
 import { getAuthor } from "@/content/authors";
 
+/** Format ecosystem labels like "BNB Chain Layer 2" → parts for "BNB Chain | Layer 2". */
+function heroTagParts(categories: string[]): { left: string; right?: string } {
+  const primary = categories[0]?.trim() || "Guide";
+  const layerMatch = primary.match(/^(.*?)\s+(Layer\s+[12])$/i);
+  if (layerMatch) {
+    return { left: layerMatch[1], right: layerMatch[2] };
+  }
+  const rollupMatch = primary.match(/^(.*?)\s+(ZK\s+rollup|rollup)$/i);
+  if (rollupMatch) {
+    return { left: rollupMatch[1], right: rollupMatch[2] };
+  }
+  return { left: primary };
+}
+
 export function ArticleHero({
   title,
   excerpt,
@@ -24,7 +38,7 @@ export function ArticleHero({
 }) {
   const authorProfile = getAuthor(author);
   const avatar = authorProfile.avatarSrc;
-  const eyebrow = categories[0] ?? "Guide";
+  const tag = heroTagParts(categories);
 
   return (
     <header className="rd-article-hero relative isolate overflow-hidden border-b border-line">
@@ -35,21 +49,35 @@ export function ArticleHero({
           src={image?.src}
           alt={image?.alt}
           title={title}
-          eyebrow={eyebrow}
           className="absolute inset-0 h-full w-full rounded-none border-0 object-cover"
           priority
           fullBleed
+          showChrome={false}
         />
         <div className="rd-article-hero-veil absolute inset-0" aria-hidden />
+
+        {/* Tag aligned to content column, under the site logo/nav */}
+        <div className="absolute inset-x-0 top-0 z-[1]">
+          <div className="mx-auto max-w-7xl px-5 pt-6 md:pt-8">
+            <span className="rd-article-hero-tag">
+              <span>{tag.left}</span>
+              {tag.right ? (
+                <>
+                  <span className="rd-article-hero-tag-sep" aria-hidden>
+                    |
+                  </span>
+                  <span>{tag.right}</span>
+                </>
+              ) : null}
+            </span>
+          </div>
+        </div>
 
         <div className="absolute inset-x-0 bottom-0">
           <div className="mx-auto max-w-7xl px-5 pb-10 pt-24 md:pb-12">
             <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
               <div className="min-w-0 max-w-3xl flex-1">
-                <p className="rd-article-hero-eyebrow font-mono text-xs font-semibold tracking-[0.22em] uppercase">
-                  {categories.join(" / ") || "Guide"}
-                </p>
-                <h1 className="rd-article-hero-title mt-4 text-4xl font-semibold tracking-[-0.045em] sm:text-5xl md:text-6xl">
+                <h1 className="rd-article-hero-title text-4xl font-semibold tracking-[-0.045em] sm:text-5xl md:text-6xl">
                   {title}
                 </h1>
                 <p className="rd-article-hero-excerpt mt-5 text-base leading-7 md:text-lg md:leading-8">
