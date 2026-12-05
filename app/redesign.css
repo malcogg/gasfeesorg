@@ -94,10 +94,16 @@ html[data-redesign="true"] .rd-widget-cheap {
     linear-gradient(135deg, rgba(74, 222, 128, 0.95), rgba(94, 234, 212, 0.7), rgba(124, 92, 255, 0.45)) border-box;
 }
 
-html[data-redesign="true"] .rd-widget-expensive {
+html[data-redesign="true"] .rd-widget-busy {
   background:
     linear-gradient(#14070a, #0b0b12) padding-box,
     linear-gradient(135deg, rgba(248, 113, 113, 0.9), rgba(251, 191, 36, 0.55), rgba(124, 92, 255, 0.45)) border-box;
+}
+
+html[data-redesign="true"] .rd-widget-normal {
+  background:
+    linear-gradient(#0b0b12, #0b0b12) padding-box,
+    linear-gradient(135deg, rgba(94, 234, 212, 0.85), rgba(124, 92, 255, 0.7), rgba(251, 191, 36, 0.55)) border-box;
 }
 
 html[data-redesign="true"] .rd-widget-pulse {

@@ -6,18 +6,18 @@ import { AnimatedValue } from "@/components/redesign/animated-value";
 import { LiveDot } from "@/components/redesign/live-dot";
 import { gasEstimateAssumptions, gasEstimateActionMeta } from "@/content/gas-estimates";
 import { useEvmGasFees, useRelativeUpdatedLabel } from "@/hooks/use-evm-gas-fees";
-import { estimateActionUsd, formatGwei, formatUsd } from "@/lib/gas/format";
+import { estimateActionUsd, formatGweiWithUnit, formatUsd } from "@/lib/gas/format";
 import type { FeeLevel } from "@/lib/gas/types";
 
 const WIDGET_CHAIN_IDS = [1, 8453, 42161, 10, 137];
 
 export function LiveGasWidget({ className = "" }: { className?: string }) {
-  const { data, isLoading, isError, isFetching } = useEvmGasFees();
+  const { data, isLoading, isError, isFetching } = useEvmGasFees({ surface: "home" });
   const updatedLabel = useRelativeUpdatedLabel(data?.updatedAt);
   const chains = useMemo(
     () =>
       (data?.chains ?? [])
-        .filter((chain) => WIDGET_CHAIN_IDS.includes(chain.chainId))
+        .filter((chain) => WIDGET_CHAIN_IDS.includes(chain.chainId) && chain.status === "ok")
         .sort((a, b) => WIDGET_CHAIN_IDS.indexOf(a.chainId) - WIDGET_CHAIN_IDS.indexOf(b.chainId)),
     [data?.chains],
   );
@@ -26,9 +26,11 @@ export function LiveGasWidget({ className = "" }: { className?: string }) {
   const selected = chains.find((chain) => chain.chainId === selectedId) ?? chains[0];
   const gwei = selected?.proposeGasPrice ?? null;
   const price = selected?.tokenPriceUsd ?? null;
-  const feeLevel: FeeLevel = selected?.feeLevel ?? "moderate";
+  const feeLevel: FeeLevel = selected?.feeLevel ?? "normal";
 
-  const sendUsd = selected?.transferCostUsd ?? estimateActionUsd(gwei, price, gasEstimateAssumptions.sendGasUnits);
+  const sendUsd =
+    selected?.transferCostUsd ??
+    (selected?.costCompleteness === "execution_only" ? null : estimateActionUsd(gwei, price, gasEstimateAssumptions.sendGasUnits));
   const swapUsd = estimateActionUsd(gwei, price, gasEstimateAssumptions.swapGasUnits);
   const bridgeUsd = estimateActionUsd(gwei, price, gasEstimateAssumptions.bridgeGasUnits);
 
@@ -84,14 +86,18 @@ export function LiveGasWidget({ className = "" }: { className?: string }) {
             <div className="rd-skeleton mt-3 h-12 w-40 rounded-lg" />
           ) : (
             <p className="mt-2 font-mono text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-              <AnimatedValue value={formatGwei(gwei)} />
-              <span className="ml-2 text-base font-medium text-white/55">gwei</span>
+              <AnimatedValue value={formatGweiWithUnit(gwei)} />
             </p>
           )}
           {isError && !data ? (
             <p className="mt-3 text-sm text-white/65">Live data unavailable. Open the tracker to retry.</p>
+          ) : selected?.costCompleteness === "execution_only" ? (
+            <p className="mt-3 text-sm text-white/55">Execution only — L1 data fee not included.</p>
           ) : (
-            <p className="mt-3 text-sm text-white/55">Average propose fee · not a wallet quote.</p>
+            <p className="mt-3 text-sm text-white/55">
+              {data?.updatedAt && selected?.freshness === "stale" ? "As of " : ""}
+              not a wallet quote.
+            </p>
           )}
         </div>
 
@@ -106,8 +112,12 @@ export function LiveGasWidget({ className = "" }: { className?: string }) {
             <>
               <CostRow
                 label={gasEstimateActionMeta.sendGasUnits.label}
-                value={formatUsd(sendUsd)}
-                estimated={false}
+                value={
+                  sendUsd === null && selected?.executionOnlyTransferCostUsd != null
+                    ? `${formatUsd(selected.executionOnlyTransferCostUsd)} (exec only)`
+                    : formatUsd(sendUsd)
+                }
+                estimated={selected?.costCompleteness !== "full"}
                 tone="send"
               />
               <CostRow

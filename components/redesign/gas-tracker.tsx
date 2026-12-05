@@ -17,7 +17,7 @@ import { LiveGasWidget } from "@/components/redesign/live-gas-widget";
 import { TickerBar } from "@/components/redesign/ticker-bar";
 import { useEvmGasFees, useRelativeUpdatedLabel } from "@/hooks/use-evm-gas-fees";
 import { trackEvent } from "@/lib/analytics/events";
-import { formatGwei, formatUsd, relativeTimeLabel } from "@/lib/gas/format";
+import { formatGweiWithUnit, formatUsd, relativeTimeLabel } from "@/lib/gas/format";
 import type { GasFeeQuote } from "@/lib/gas/types";
 import { filterSearchInput, SEARCH_QUERY_MAX_LENGTH } from "@/lib/search/sanitize";
 
@@ -395,17 +395,17 @@ export function RedesignGasTracker() {
                         <span
                           className={`inline-flex rounded-full border px-3 py-1 font-mono text-sm tabular-nums ${feePillClass(chain.safeGasPrice)}`}
                         >
-                          {formatGwei(chain.safeGasPrice)}
+                          {formatGweiWithUnit(chain.safeGasPrice)}
                         </span>
                       </td>
                       <td className="px-4 py-4 text-right font-mono text-sm tabular-nums text-foreground">
-                        <AnimatedValue value={formatGwei(chain.proposeGasPrice)} />
+                        <AnimatedValue value={formatGweiWithUnit(chain.proposeGasPrice)} />
                       </td>
                       <td className="px-4 py-4 text-right font-mono text-sm tabular-nums text-foreground">
-                        {formatGwei(chain.fastGasPrice)}
+                        {formatGweiWithUnit(chain.fastGasPrice)}
                       </td>
                       <td className="px-4 py-4 text-right font-mono text-sm tabular-nums text-foreground">
-                        {formatGwei(chain.baseFee)}
+                        {formatGweiWithUnit(chain.baseFee)}
                       </td>
                       <td className="px-4 py-4 text-right font-mono text-sm tabular-nums text-foreground">
                         {chain.gasUsedRatio === null ? "—" : `${chain.gasUsedRatio.toFixed(1)}%`}

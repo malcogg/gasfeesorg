@@ -4,8 +4,9 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import type { GasTrackerResponse } from "@/lib/gas/types";
 
-async function fetchGasFees() {
-  const response = await fetch("/api/gas/evm", {
+async function fetchGasFees(surface?: "home" | "tracker") {
+  const url = surface === "home" ? "/api/gas/evm?surface=home" : "/api/gas/evm";
+  const response = await fetch(url, {
     cache: "no-store",
   });
 
@@ -35,12 +36,13 @@ function useTabVisible() {
   return useSyncExternalStore(subscribeVisibility, getVisibilitySnapshot, getVisibilityServerSnapshot);
 }
 
-export function useEvmGasFees() {
+export function useEvmGasFees(options?: { surface?: "home" | "tracker" }) {
   const visible = useTabVisible();
+  const surface = options?.surface ?? "tracker";
 
   return useQuery({
-    queryKey: ["evm-gas-fees"],
-    queryFn: fetchGasFees,
+    queryKey: ["evm-gas-fees", surface],
+    queryFn: () => fetchGasFees(surface),
     refetchInterval: visible ? 30_000 : false,
     refetchIntervalInBackground: false,
   });

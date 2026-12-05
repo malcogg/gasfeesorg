@@ -129,34 +129,9 @@ Replace Geist Sans/Mono only when the redesign flag is on (avoid dual-font paylo
 
 ## 5. Page template wireframes (ASCII)
 
-### 5.1 Homepage `/` (skin; keep H1 + search copy)
+### 5.1 Homepage `/` — superseded by §14 Homepage v2 (proposal)
 
-```
-┌──────────────────────────────────────────────────────────────┐
-│ [TickerBar: ETH 12 gwei · Base · Arb · …  ● live  updated 8s] │
-├──────────────────────────────────────────────────────────────┤
-│ Header | mega-menu | ThemeToggle | Search                     │
-│ AnnouncementBanner (kept)                                     │
-├──────────────────────────────────────────────────────────────┤
-│  ░░░░░ soft violet glow ░░░░░                                 │
-│  H1 (unchanged copy)                                          │
-│  supporting sentence (unchanged)                              │
-│  ┌──────────────── LiveGasWidget ────────────────┐            │
-│  │ ETH | Base | Arb | Optimism | Polygon         │            │
-│  │ Send $x.xx   Swap ~$y.yy   [Open tracker]     │            │
-│  └───────────────────────────────────────────────┘            │
-│  [SearchBox]                                                  │
-│  chips → existing /search?q=…                                 │
-├──────────────────────────────────────────────────────────────┤
-│ Cheapest chain now (live strip → /charts)                     │
-├──────────────────────────────────────────────────────────────┤
-│ Vertical tiles: Tracker · Chains · L2 · Tools · Guides · …    │
-├──────────────────────────────────────────────────────────────┤
-│ Top guides (same 3 posts / cards, new skin)                   │
-├──────────────────────────────────────────────────────────────┤
-│ Trust bar: methodology · editorial · affiliate · about        │
-└──────────────────────────────────────────────────────────────┘
-```
+Keep H1 + intro verbatim. See **§14** for the approved-candidate wireframe (ticker → hero 70/30 → insight → preview → bento → guides → chains → alerts CTA → trust → footer).
 
 ### 5.2 Gas Tracker `/charts` (build first among verticals)
 
@@ -393,58 +368,207 @@ Store reports under `docs/perf/redesign/`.
 
 ---
 
-## 13. MOTION (proposal — awaiting approval for full pass)
-
-**Status:** Proposed. Hero live-pulse + colorful widget + number flash shipped as a preview experiment. Full motion system below waits for written approval before expanding to page transitions, menus, sparklines, and View Transitions.
-
-### Principle
-
-Motion communicates (data changed, loaded, navigated). It does not decorate. Fast and subtle looks premium on a data site.
-
-### Tokens (CSS variables on `html[data-redesign="true"]`)
+## 13. MOTION tokens (shared)
 
 | Token | Value |
 | --- | --- |
-| `--rd-dur-micro` | `140ms` (hover, press, toggle) |
-| `--rd-dur-standard` | `240ms` (menus, cards, tabs) |
-| `--rd-dur-page` | `360ms` (page / section) |
+| `--rd-dur-micro` | `140ms` |
+| `--rd-dur-standard` | `240ms` |
+| `--rd-dur-page` | `360ms` |
 | `--rd-ease-enter` | `cubic-bezier(0.2, 0.8, 0.2, 1)` |
 | `--rd-ease-exit` | `cubic-bezier(0.4, 0, 1, 1)` |
 
-Animate **only** `transform` and `opacity`. Never width/height/top/left.
-
-### Implement (after approval)
-
-1. Live numbers: crossfade/roll on real value change + brief green/red flash; `tabular-nums`; not on every poll.
-2. Live dot pulse + ticking “updated Xs ago”; pause polling/animation when `document.hidden`.
-3. Skeleton loaders sized to final content (widget, tracker, cards) — no spinners, no CLS.
-4. Sparklines/charts: one-time ~600ms stroke-dashoffset draw-in on first view only.
-5. Cards/buttons: 2–4px hover lift, border-glow fade, soft press; focus-visible never animated away.
-6. Page transitions: View Transitions API (`next.config` `viewTransition`) — short crossfade + 6–8px upward shift; header/ticker persistent; no-op where unsupported.
-7. Scroll reveals: homepage sections only, IntersectionObserver, one-time, 12px fade-up. Never article bodies.
-8. Menu / theme toggle: fade+scale from origin; theme crossfade with no wrong-theme flash.
-
-### Guardrails
-
-- Never animate, delay, or hide LCP (H1 + hero widget render immediately).
-- `prefers-reduced-motion`: no translate/scale; opacity-only; static numbers.
-- CSS-first. If a library is needed: Motion + `LazyMotion` + `domAnimation`, only on homepage / tracker / tools. Report added JS size. Never on articles.
-- No autoplay video or looping background animation.
-- Targets unchanged: LCP &lt; 2.5s, CLS &lt; 0.1, INP &lt; 200ms (throttled mobile).
-- Re-run crawl diff: titles, H1s, canonicals, links, JSON-LD identical to production.
-- Deliver preview screenshots/GIFs + Lighthouse before/after for home, one article, one hub, `/charts`.
-
-### Already in preview (hero experiment)
-
-- Hero layout ~70% copy / ~30% widget on desktop.
-- Colorful fee-level widget with live pulse ring.
-- Number flash on value change; tab-hidden polling pause; widget skeletons.
-- H1 and widget are **not** entrance-delayed (LCP-safe).
-
-**Approve MOTION section to continue the full pass**, or request changes to the hero experiment first.
+Animate **only** `transform` and `opacity`. No bounce/elastic. Honor `prefers-reduced-motion`. CSS-first; Motion + `LazyMotion`/`domAnimation` only if needed on homepage / tracker / tools (report JS delta). Never on articles.
 
 ---
 
-## Approval gate
+## 14. Homepage v2 + data trust (PROPOSAL — build only after approval)
 
-Reply with approval (and answers to open questions if possible). I will not write redesign code until you approve this `DESIGN.md`.
+**Status:** Awaiting written approval. Flag stays `NEXT_PUBLIC_REDESIGN`. No irreversible production changes. H1 + intro stay verbatim. No URL / canonical / schema / other-page SEO copy changes in this step.
+
+### 14.1 Problems in current preview (acknowledge)
+
+| Issue | Fix in this pass |
+| --- | --- |
+| Base / Arbitrum / Optimism often “Unavailable” | Second data source + homepage omits empty rows |
+| Polygon “expensive” at &lt;$0.01 send | Fee status from USD (then 7-day median), not raw gwei |
+| Ticker vs widget mismatched “updated Xs ago” | One shared `updatedAt` from the API payload |
+| USD precision inconsistent | 2 decimals; `&lt;$0.01` below; space before `gwei` |
+| Internal / roadmap copy | Rewrite or remove (see §14.5) |
+| Duplicate tracker CTAs + triple data surfaces | Cap tracker CTAs at 2; widget = single-chain, preview = compare |
+| Featured = templated L2 pages | Config list of intent guides (editable) |
+
+### 14.2 Data trust (highest priority)
+
+#### A. L2 / missing oracle coverage
+
+**Problem:** Etherscan gas-oracle V2 does not reliably cover Base, Arbitrum, Optimism → “Unavailable” on the homepage.
+
+**Proposal — second source (server-side only):**
+
+1. **Primary:** Etherscan gas oracle (unchanged) when `status === ok`.
+2. **Fallback for rollups / missing oracle:** JSON-RPC `eth_gasPrice` (and where available OP-Stack / Arb gas-price helpers) via configurable RPC URLs:
+   - Env: `RPC_URL_BASE`, `RPC_URL_ARBITRUM`, `RPC_URL_OPTIMISM` (Alchemy / Infura / public endpoints).
+   - Rate limit: coalesce to one fetch per chain per refresh window (default 30s); batch with existing cache.
+3. **Rollup L1 data fee:** when a chain exposes a gas-price oracle contract (OP `GasPriceOracle.getL1Fee` pattern / documented Arb equivalent), include it in **Estimated** send/swap USD; otherwise show **execution-only** estimate with methodology footnote (“L2 execution; L1 data fee not included”).
+4. **Cache:** server memory/KV last-known-good quote + `fetchedAt`.  
+   - Age ≤ refresh window → may label **Live**.  
+   - Age &gt; window and ≤ 10 min → show number with **as of Xs ago** (not “Live”).  
+   - Older / missing → **omit** from homepage ticker, widget tabs, and preview (never “Unavailable gwei”).  
+   - Full `/charts` table may still list the chain with an honest empty state.
+5. **Never** present stale cached values as live.
+
+Ask before locking provider: default to **Alchemy** (or Infura) if keys exist; else public RPCs with stricter rate limits.
+
+#### B. Fee status labels
+
+Replace gwei thresholds (`≤1 / ≤15`) with:
+
+1. **Now:** relative USD send cost among chains that have data this refresh: cheapest third → `cheap`, middle → `normal`, top third → `busy` (text + color; not color alone).
+2. **Later (when history exists):** vs that chain’s own **7-day median** send USD: below −20% → cheap, ±20% → normal, above +20% → busy.
+
+Polygon at high gwei / sub-cent USD must not read “expensive.”
+
+#### C. Shared clock
+
+API returns a single `updatedAt`. Ticker, widget, and preview all derive “updated Xs ago” from that field (client tick; pause when `document.hidden`).
+
+#### D. Number format
+
+- USD: max 2 fraction digits; values &lt; 0.01 → `&lt;$0.01` (no four-decimal USD in UI).
+- Gwei: sensible precision + a space before the unit (`0.32 gwei`).
+- Estimates keep **Estimated** labels + `/methodology` link.
+
+### 14.3 Wireframe
+
+```
+[ticker: chains with live data only · gwei · $ send · ● live · shared updated]
+
+HEADER  gasfees.org · Track · Chains · Learn · Tools        [Search] [theme]
+
+HERO (desktop ~70/30; mobile: H1 then widget top above the fold)
+┌─────────────────────────────┬──────────────────────────────┐
+│ H1 (verbatim)               │ LIVE WIDGET                  │
+│ intro (verbatim)            │ tabs: only chains with data  │
+│ [ search ]                  │ large gwei                   │
+│ chips                       │ Send / Swap* / Bridge* USD   │
+│ ≤1 tracker CTA              │ updated Xs · How we estimate │
+└─────────────────────────────┴──────────────────────────────┘
+
+INSIGHT STRIP
+  Cheapest to send right now: {chain}
+  (+ vs 7-day average only when history exists)
+
+TRACKER PREVIEW
+  Top 5 by send $ · sparklines when history exists · only with data
+  One link: Open the full tracker
+
+BENTO (4): Track · Chains · Learn · Tools  (large tile = tracker)
+
+FEATURED GUIDES (config list, 3 cards + All guides)
+  Default intent picks (editable in content config):
+  - ways-to-reduce-your-gas-fees-when-trading-crypto
+  - tips-for-managing-high-gas-fees
+  - cheapest-crypto-to-transfer
+
+CHAINS GRID
+  Logo/monogram + live send $ (omit if no data)
+
+ALERTS CTA (replaces “Stay fee-aware”)
+  Get an email when Ethereum send cost drops below $X
+  [email] [threshold] [Notify me]  — UI only until provider approved
+
+TRUST STRIP → FOOTER
+```
+
+**CTA budget:** at most **two** “Open … tracker” links on the homepage (hero widget + preview). Remove duplicate Live eyebrows / redundant section chrome.
+
+**Remove:** “What we do now”, “How it works”, “What’s next” roadmap. No tiles for wallets / bridges / tax until real pages exist.
+
+### 14.4 Reader-facing copy (show before build)
+
+| Location | Proposed copy |
+| --- | --- |
+| Product / preview intro | “See what a send costs right now — then open the full table to compare chains.” |
+| Bento · Track | “Live fees and send costs across major networks.” |
+| Bento · Chains | “How each chain charges for transactions.” |
+| Bento · Learn | “Guides that answer fee questions before you sign.” |
+| Bento · Tools | “Calculators and trackers for planning a transaction.” |
+| Insight (no history) | “Cheapest to send right now: {chain}.” |
+| Insight (with history) | “Cheapest to send right now: {chain}. Ethereum is {n}% below its 7-day average.” |
+| Alerts headline | “Get an email when Ethereum gas drops below your limit.” |
+| Alerts support | “We’ll only email the address you confirm. Unsubscribe anytime.” |
+| Tracker preview title | “Compare send costs” |
+| Featured guides title | “Guides that help you spend less on fees” |
+| Chains title | “Live send cost by chain” |
+
+SEO H1 + intro **unchanged**.
+
+### 14.5 Gas alert email — provider proposal (do not store emails until approved)
+
+| Option | Pros | Cons / compliance |
+| --- | --- | --- |
+| **Resend** + double opt-in + Contacts/Audience or DB | Fits existing Resend tooling; transactional + marketing separation possible; good DX | Need audience/consent model; store confirm token + preference; CAN-SPAM / GDPR / CASL: consent, identity, unsubscribe, privacy disclosure |
+| **Loops** / **Buttondown** | Built for newsletters; simpler list UX | Another vendor; still need DPA + privacy wording |
+| **ConvertKit / Beehiiv** | Marketing features | Heavier; overkill for one alert type |
+
+**Recommendation:** **Resend** with double opt-in (confirm link before any alert), store only email + threshold + confirmed_at + unsubscribe token after approval. No emails collected in production until you approve provider + privacy copy.
+
+**Privacy policy addition (draft for approval):**  
+“If you sign up for gas fee alerts, we process your email address and alert preferences to send the notifications you request. We use a double opt-in confirmation. You can unsubscribe at any time. We do not sell your email. Provider: Resend (processor).”
+
+### 14.6 Motion plan (this page)
+
+| Element | Motion |
+| --- | --- |
+| H1 + hero widget | Instant — no entrance animation (LCP) |
+| Widget chain tabs | Sliding pill (`transform`); numbers crossfade 160ms |
+| Live numbers | Roll/crossfade on real change; 600ms green/red tint; no-op if unchanged |
+| Live dot + updated | ~2s pulse; quiet tick; pause when `document.hidden` |
+| Ticker | Static row; horizontal scroll on mobile only; **no** auto-marquee |
+| Preview rows | FLIP reorder when ranking changes; sparklines draw once (~600ms) |
+| Insight strip | Soft fade when cheapest chain changes |
+| Bento tiles | 3px hover lift + border glow; cursor-follow gradient desktop only |
+| Below-fold sections | One-time 12px fade-up, 60ms stagger; none on text-heavy blocks |
+| Page transitions | View Transitions crossfade; header + ticker persistent |
+| Alert success | Inline check morph; no reload |
+| Loading | Skeletons at final size; no spinners |
+
+### 14.7 Gates before merge to production flag
+
+- Lighthouse (throttled mobile): LCP &lt; 2.5s, CLS &lt; 0.1, INP &lt; 200ms — before/after for `/`, one article, one hub, `/charts`.
+- Crawl diff: homepage H1, title, canonical, JSON-LD unchanged; **no** SEO-critical diffs on other pages from this step.
+- Preview recording: desktop + mobile, reduced-motion on/off.
+
+### 14.8 Approval checklist (reply to unblock build)
+
+- [ ] Approve §14 wireframe + removals  
+- [ ] Approve §14.4 copy (or paste edits)  
+- [ ] Approve L2 RPC fallback approach + provider preference (Alchemy / Infura / public)  
+- [ ] Approve fee labels: USD bands now → 7-day median later  
+- [ ] Approve featured guide slug config defaults  
+- [ ] Approve alert **UI shell only** vs wait entirely — and Resend vs other  
+- [ ] Approve motion plan §14.6  
+
+**Stop here until you approve.** No build, no email storage, no production flag flip.
+
+---
+
+## 15. Gas history storage (PROPOSAL — not built in Step A)
+
+**Default (veto-able):** Upstash Redis (Vercel KV-compatible)
+
+| Key | Value | Retention |
+| --- | --- | --- |
+| `gas:latest` | Full `GasTrackerResponse` JSON | overwritten each refresh |
+| `gas:history:{chainId}` | Redis sorted set score=`unix_ms`, member=`sendUsd` (or JSON snapshot) | **14 days**; trim on write |
+
+**Why:** Durable across serverless instances, cheap for ~few thousand writes/day, supports 7-day median without a full Postgres migration.
+
+**Alternatives:** Neon/Postgres (`gas_snapshots` table); local JSON only for `next dev`.
+
+**Cron:** Vercel Cron `*/1 * * * *` → `GET /api/gas/evm` (or dedicated `/api/gas/refresh`) so refresh is not visitor-driven. Until cron is approved, Step A uses request-coalesced in-memory cache (30s) + last-known-good.
+
+**PII:** none. Numbers + chain IDs + timestamps only.
+
+**Do not implement history writes until this section is approved.**

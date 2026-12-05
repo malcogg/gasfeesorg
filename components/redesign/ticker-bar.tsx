@@ -2,15 +2,16 @@
 
 import Link from "next/link";
 import { LiveDot } from "@/components/redesign/live-dot";
-import { useEvmGasFees } from "@/hooks/use-evm-gas-fees";
-import { formatGwei, formatUsd, relativeTimeLabel } from "@/lib/gas/format";
+import { useEvmGasFees, useRelativeUpdatedLabel } from "@/hooks/use-evm-gas-fees";
+import { formatGweiWithUnit, formatUsd } from "@/lib/gas/format";
 
 const TICKER_CHAIN_IDS = [1, 8453, 42161, 10, 137];
 
 export function TickerBar() {
-  const { data, isLoading, isError } = useEvmGasFees();
+  const { data, isLoading, isError } = useEvmGasFees({ surface: "home" });
+  const updatedLabel = useRelativeUpdatedLabel(data?.updatedAt);
   const chains = (data?.chains ?? [])
-    .filter((chain) => TICKER_CHAIN_IDS.includes(chain.chainId))
+    .filter((chain) => TICKER_CHAIN_IDS.includes(chain.chainId) && chain.status === "ok")
     .sort((a, b) => TICKER_CHAIN_IDS.indexOf(a.chainId) - TICKER_CHAIN_IDS.indexOf(b.chainId));
 
   return (
@@ -33,7 +34,7 @@ export function TickerBar() {
               <div key={chain.chainId} className="flex shrink-0 items-baseline gap-2 font-mono text-xs">
                 <span className="text-muted">{chain.shortName}</span>
                 <span className="tabular-nums text-foreground">
-                  {formatGwei(chain.proposeGasPrice)} gwei
+                  {formatGweiWithUnit(chain.proposeGasPrice)}
                 </span>
                 <span className="tabular-nums text-muted">{formatUsd(chain.transferCostUsd)}</span>
               </div>
@@ -43,7 +44,7 @@ export function TickerBar() {
 
         <div className="ml-auto flex shrink-0 items-center gap-3">
           <span className="hidden font-mono text-[0.65rem] text-muted sm:inline">
-            {data?.updatedAt ? `updated ${relativeTimeLabel(data.updatedAt)}` : "—"}
+            {data?.updatedAt ? `updated ${updatedLabel}` : "—"}
           </span>
           <Link
             href="/charts"

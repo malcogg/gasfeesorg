@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { LiveDot } from "@/components/redesign/live-dot";
 import { useEvmGasFees } from "@/hooks/use-evm-gas-fees";
-import { formatGwei, formatUsd } from "@/lib/gas/format";
+import { formatGweiWithUnit, formatUsd } from "@/lib/gas/format";
 
 const DEMO_ROWS = [
   { chainId: 1, name: "Ethereum", short: "ETH" },
@@ -14,7 +14,7 @@ const DEMO_ROWS = [
 ];
 
 export function ProductStage() {
-  const { data } = useEvmGasFees();
+  const { data } = useEvmGasFees({ surface: "home" });
   const [tick, setTick] = useState(0);
 
   useEffect(() => {
@@ -68,17 +68,21 @@ export function ProductStage() {
                     <p className="font-mono text-[0.65rem] text-muted">{row.short}</p>
                   </td>
                   <td className="px-4 py-3.5 font-mono text-sm tabular-nums text-foreground sm:px-5">
-                    {formatGwei(live?.proposeGasPrice ?? null)} gwei
+                    {live ? formatGweiWithUnit(live.proposeGasPrice) : "—"}
                   </td>
                   <td className="px-4 py-3.5 font-mono text-sm tabular-nums text-foreground sm:px-5">
-                    {formatUsd(live?.transferCostUsd ?? null)}
+                    {live?.transferCostUsd != null
+                      ? formatUsd(live.transferCostUsd)
+                      : live?.executionOnlyTransferCostUsd != null
+                        ? `${formatUsd(live.executionOnlyTransferCostUsd)}*`
+                        : "—"}
                   </td>
                   <td className="px-4 py-3.5 sm:px-5">
                     <span
                       className={`inline-flex rounded-full border px-2.5 py-1 font-mono text-[0.65rem] tracking-[0.12em] uppercase ${
                         live?.feeLevel === "cheap"
                           ? "border-[color:var(--gas-low)]/40 text-[color:var(--gas-low)]"
-                          : live?.feeLevel === "expensive"
+                          : live?.feeLevel === "busy"
                             ? "border-[color:var(--gas-high)]/40 text-[color:var(--gas-high)]"
                             : "border-line text-muted"
                       }`}

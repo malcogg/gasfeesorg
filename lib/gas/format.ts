@@ -1,23 +1,30 @@
 import { gasEstimateAssumptions } from "@/content/gas-estimates";
 
 export function formatGwei(value: number | null | undefined) {
-  if (value === null || value === undefined || Number.isNaN(value)) return "Unavailable";
+  if (value === null || value === undefined || Number.isNaN(value)) return "—";
   if (value < 0.01) return "<0.01";
   if (value < 10) return value.toFixed(gasEstimateAssumptions.precision.gweiMaxFractionDigits);
   return value.toFixed(1);
 }
 
+/** Always includes a space before the unit: "0.32 gwei". */
+export function formatGweiWithUnit(value: number | null | undefined) {
+  if (value === null || value === undefined || Number.isNaN(value)) return "—";
+  return `${formatGwei(value)} gwei`;
+}
+
+/**
+ * USD to at most 2 fraction digits. Values under $0.01 → "<$0.01".
+ * Never four-decimal USD in UI.
+ */
 export function formatUsd(value: number | null | undefined) {
-  if (value === null || value === undefined || Number.isNaN(value)) return "Unavailable";
+  if (value === null || value === undefined || Number.isNaN(value)) return "—";
   if (value < 0.01) return "<$0.01";
-  const digits =
-    value < 1
-      ? gasEstimateAssumptions.precision.usdMaxFractionDigitsUnder1
-      : gasEstimateAssumptions.precision.usdMaxFractionDigits;
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
-    maximumFractionDigits: digits,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: gasEstimateAssumptions.precision.usdMaxFractionDigits,
   }).format(value);
 }
 
