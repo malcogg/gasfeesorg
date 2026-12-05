@@ -1,7 +1,7 @@
 import { CopyButton } from "@/components/ui/copy-button";
 import type { ChainNetworkInfo } from "@/content/chain-networks";
 
-/** Flat network details for article heroes — no container, single line, full RPC URL. */
+/** Flat network details for article heroes — spaced single row, full RPC, ghost copy icons. */
 export function ChainRpcStrip({ network }: { network: ChainNetworkInfo }) {
   const rpc = network.publicRpcUrls[0];
   if (!rpc) return null;
@@ -14,15 +14,24 @@ export function ChainRpcStrip({ network }: { network: ChainNetworkInfo }) {
           <code className="rd-rpc-v">{network.chainId}</code>
           <CopyButton value={String(network.chainId)} label="Copy chain ID" variant="icon" />
         </div>
+
+        <span className="rd-rpc-divider" aria-hidden />
+
         <div className="rd-rpc-field rd-rpc-field-rpc">
           <span className="rd-rpc-k">RPC</span>
           <code className="rd-rpc-v rd-rpc-v-full">{rpc}</code>
           <CopyButton value={rpc} label="Copy RPC URL" variant="icon" />
         </div>
+
+        <span className="rd-rpc-divider" aria-hidden />
+
         <div className="rd-rpc-field">
           <span className="rd-rpc-k">Symbol</span>
           <code className="rd-rpc-v">{network.symbol}</code>
         </div>
+
+        <span className="rd-rpc-divider" aria-hidden />
+
         <a
           href={network.explorerUrl}
           className="rd-rpc-explorer"

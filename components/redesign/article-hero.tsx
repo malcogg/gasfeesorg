@@ -113,7 +113,9 @@ export function ArticleHero({
               </div>
 
               {networkPill ? (
-                <div className="w-full shrink-0 lg:w-auto lg:max-w-xl lg:pb-1">{networkPill}</div>
+                <div className="w-full min-w-0 shrink-0 lg:w-auto lg:max-w-2xl lg:pb-1">
+                  {networkPill}
+                </div>
               ) : null}
             </div>
           </div>
