@@ -350,12 +350,13 @@ html[data-redesign="true"] .rd-article-hero-veil {
   );
 }
 
+/* Light: keep atmosphere visible — no milky white wash that flattens the hero */
 html[data-redesign="true"][data-theme="light"] .rd-article-hero-veil {
   background: linear-gradient(
     to top,
-    rgb(255 255 255 / 0.96) 0%,
-    rgb(255 255 255 / 0.72) 48%,
-    rgb(255 255 255 / 0.28) 100%
+    rgb(226 232 240 / 0.55) 0%,
+    rgb(241 245 249 / 0.2) 45%,
+    transparent 100%
   );
 }
 
@@ -453,11 +454,13 @@ html[data-redesign="true"] .rd-hero-placeholder {
     linear-gradient(160deg, #0a0a0a 0%, #141414 55%, #0b1220 100%);
 }
 
+/* Light hero plane: cool slate + teal so it reads as a distinct band vs page white */
 html[data-redesign="true"][data-theme="light"] .rd-hero-placeholder {
   background:
-    radial-gradient(ellipse at 20% 20%, rgba(15, 118, 110, 0.12), transparent 45%),
-    radial-gradient(ellipse at 80% 0%, rgba(99, 102, 241, 0.1), transparent 40%),
-    linear-gradient(160deg, #f7f7f7 0%, #eef2f6 55%, #e8eef5 100%);
+    radial-gradient(ellipse at 12% 18%, rgba(15, 118, 110, 0.22), transparent 42%),
+    radial-gradient(ellipse at 88% 8%, rgba(14, 116, 144, 0.16), transparent 38%),
+    radial-gradient(ellipse at 70% 85%, rgba(100, 116, 139, 0.18), transparent 45%),
+    linear-gradient(165deg, #dbe4ee 0%, #c9d5e3 42%, #b8c7d9 100%);
 }
 
 html[data-redesign="true"] .rd-hero-placeholder-chip {
@@ -467,9 +470,9 @@ html[data-redesign="true"] .rd-hero-placeholder-chip {
 }
 
 html[data-redesign="true"][data-theme="light"] .rd-hero-placeholder-chip {
-  border: 1px solid var(--line);
-  background: rgb(255 255 255 / 0.75);
-  color: var(--muted);
+  border: 1px solid rgb(15 23 42 / 0.12);
+  background: rgb(255 255 255 / 0.72);
+  color: #334155;
 }
 
 html[data-redesign="true"] .rd-hero-placeholder-orb {
@@ -478,8 +481,8 @@ html[data-redesign="true"] .rd-hero-placeholder-orb {
 }
 
 html[data-redesign="true"][data-theme="light"] .rd-hero-placeholder-orb {
-  border: 1px solid var(--line);
-  background: rgb(0 0 0 / 0.03);
+  border: 1px solid rgb(15 23 42 / 0.1);
+  background: rgb(255 255 255 / 0.35);
 }
 
 /* Hero fee chip */
@@ -499,10 +502,10 @@ html[data-redesign="true"] .rd-hero-fee-chip {
 }
 
 html[data-redesign="true"][data-theme="light"] .rd-hero-fee-chip {
-  border: 1px solid var(--line);
-  background: rgb(255 255 255 / 0.85);
+  border: 1px solid rgb(15 23 42 / 0.12);
+  background: rgb(255 255 255 / 0.92);
   color: var(--foreground);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+  box-shadow: 0 4px 14px rgb(15 23 42 / 0.08);
 }
 
 html[data-redesign="true"] .rd-hero-fee-chip-loading,
@@ -641,12 +644,12 @@ html[data-redesign="true"] .rd-bar-fee-chip strong {
   }
 }
 
-/* Hero network RPC pill (bottom-right) */
+/* Hero network RPC pill (bottom-right) — always capsule-round */
 html[data-redesign="true"] .rd-rpc-pill {
   width: 100%;
-  max-width: 26rem;
+  max-width: 28rem;
   margin-left: auto;
-  padding: 0.7rem 0.9rem 0.65rem;
+  padding: 0.85rem 1.15rem 0.8rem;
   border: 1px solid rgb(255 255 255 / 0.18);
   border-radius: 999px;
   background: rgb(18 18 18 / 0.72);
@@ -656,16 +659,16 @@ html[data-redesign="true"] .rd-rpc-pill {
 }
 
 html[data-redesign="true"][data-theme="light"] .rd-rpc-pill {
-  border: 1px solid var(--line);
-  background: rgb(255 255 255 / 0.9);
+  border: 1px solid rgb(15 23 42 / 0.1);
+  background: rgb(255 255 255 / 0.95);
   color: var(--foreground);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
+  box-shadow: 0 10px 28px rgb(15 23 42 / 0.12);
 }
 
 @media (max-width: 1023px) {
   html[data-redesign="true"] .rd-rpc-pill {
     max-width: none;
-    border-radius: 1.25rem;
+    border-radius: 2rem; /* stay rounded when content wraps — never boxy 1.25rem */
   }
 }
 
