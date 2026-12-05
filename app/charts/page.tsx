@@ -1,4 +1,6 @@
 import { GasFeesTable } from "@/components/gas-tracker/gas-fees-table";
+import { RedesignGasTracker } from "@/components/redesign/gas-tracker";
+import { isRedesignEnabled } from "@/lib/redesign/flag";
 import { buildMetadata } from "@/lib/seo/metadata";
 
 export const metadata = buildMetadata({
@@ -9,5 +11,9 @@ export const metadata = buildMetadata({
 });
 
 export default function ChartsPage() {
+  if (isRedesignEnabled()) {
+    return <RedesignGasTracker />;
+  }
+
   return <GasFeesTable />;
 }
