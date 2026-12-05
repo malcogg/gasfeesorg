@@ -7,6 +7,10 @@ import { TrezorSidebar } from "@/components/affiliate/trezor-sidebar";
 import { ContentImage } from "@/components/content-image";
 import { JsonLd } from "@/components/json-ld";
 import { ArticleHero } from "@/components/redesign/article-hero";
+import { ChainRpcStrip } from "@/components/redesign/chain-rpc-strip";
+import { HeroFeeChip } from "@/components/redesign/hero-fee-chip";
+import { QuickAnswer } from "@/components/redesign/quick-answer";
+import { getChainNetworkBySlug } from "@/content/chain-networks";
 import { articleContainsAffiliateLinks } from "@/content/posts";
 import { isGoneSlug } from "@/content/gone";
 import { getPost, indexablePosts, postsForSlugs, relatedChainGuides } from "@/lib/content";
@@ -55,6 +59,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const showAffiliateDisclosure = articleContainsAffiliateLinks(post);
   const redesign = isRedesignEnabled();
   const { before: htmlBefore, after: htmlAfter } = splitHtmlAtMidpoint(post.html);
+  const liveNetwork = post.liveFeeChainSlug
+    ? getChainNetworkBySlug(post.liveFeeChainSlug)
+    : undefined;
 
   if (redesign) {
     return (
@@ -76,10 +83,17 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           author={post.author}
           updatedAt={post.updatedAt}
           image={post.image}
+          feeChip={
+            liveNetwork ? (
+              <HeroFeeChip chainId={liveNetwork.chainId} chainLabel={liveNetwork.name} />
+            ) : undefined
+          }
         />
 
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-12">
           <div className="min-w-0">
+            {liveNetwork ? <ChainRpcStrip network={liveNetwork} /> : null}
+            {post.quickAnswer ? <QuickAnswer answerHtml={post.quickAnswer} /> : null}
             <div className="wordpress-content border-y border-line py-10">
               <div dangerouslySetInnerHTML={{ __html: htmlBefore }} />
               <TrezorMidBanner />
@@ -166,6 +180,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         className="mt-10 w-full object-cover"
         priority
       />
+      {liveNetwork ? (
+        <div className="mt-8">
+          <ChainRpcStrip network={liveNetwork} />
+        </div>
+      ) : null}
+      {post.quickAnswer ? <QuickAnswer answerHtml={post.quickAnswer} /> : null}
       <div className="wordpress-content mt-10 border-y border-line py-10">
         <div dangerouslySetInnerHTML={{ __html: htmlBefore }} />
         <TrezorMidBanner />

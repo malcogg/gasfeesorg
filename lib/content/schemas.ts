@@ -22,6 +22,10 @@ export const postSchema = z.object({
   tags: z.array(z.string()).default([]),
   related: z.array(z.string()).default([]),
   cleanupStatus: contentStatusSchema.default("preserve"),
+  /** Optional short answer — never auto-invented; render before body when set. */
+  quickAnswer: z.string().optional(),
+  /** When set, article chrome shows RPC strip + hero fee chip for this chain. */
+  liveFeeChainSlug: z.string().optional(),
   seo: z
     .object({
       title: z.string().optional(),

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { ContentImage } from "@/components/content-image";
 import { getAuthor } from "@/content/authors";
 
@@ -9,6 +10,7 @@ export function ArticleHero({
   author,
   updatedAt,
   image,
+  feeChip,
 }: {
   title: string;
   excerpt: string;
@@ -16,6 +18,7 @@ export function ArticleHero({
   author: string;
   updatedAt: string;
   image?: { src: string; alt?: string };
+  feeChip?: ReactNode;
 }) {
   const authorProfile = getAuthor(author);
   const avatar = authorProfile.avatarSrc;
@@ -49,6 +52,7 @@ export function ArticleHero({
             <p className="mt-5 max-w-2xl text-base leading-7 text-white/75 md:text-lg md:leading-8">
               {excerpt}
             </p>
+            {feeChip ? <div className="mt-4">{feeChip}</div> : null}
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <div className="flex items-center gap-3">

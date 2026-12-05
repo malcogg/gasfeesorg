@@ -103,6 +103,10 @@ export function rpcUrlsForChain(chainId: number): string[] {
     10: ["https://mainnet.optimism.io"],
     42161: ["https://arb1.arbitrum.io/rpc"],
     137: ["https://polygon-rpc.com"],
+    59144: ["https://rpc.linea.build"],
+    324: ["https://mainnet.era.zksync.io"],
+    534352: ["https://rpc.scroll.io"],
+    1: ["https://ethereum.publicnode.com"],
   };
 
   const urls: string[] = [];

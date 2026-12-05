@@ -335,3 +335,153 @@ html[data-redesign="true"] .wordpress-content a {
 html[data-redesign="true"] .wordpress-content .wordpress-image-placeholder {
   background: linear-gradient(135deg, var(--surface) 0%, var(--surface-alt) 55%, var(--accent-soft) 100%);
 }
+
+/* Hero fee chip */
+html[data-redesign="true"] .rd-hero-fee-chip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.55rem;
+  max-width: 36rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  background: rgb(0 0 0 / 0.35);
+  color: rgb(255 255 255 / 0.88);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  backdrop-filter: blur(8px);
+}
+
+html[data-redesign="true"] .rd-hero-fee-chip-loading,
+html[data-redesign="true"] .rd-hero-fee-chip-muted {
+  color: rgb(255 255 255 / 0.7);
+}
+
+html[data-redesign="true"] .rd-hero-fee-chip-name {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+html[data-redesign="true"] .rd-hero-fee-chip-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html[data-redesign="true"] .rd-hero-fee-chip strong {
+  color: var(--gas-low);
+  font-weight: 650;
+}
+
+/* RPC strip under hero */
+html[data-redesign="true"] .rd-rpc-strip {
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+  padding: 0.85rem 1rem 0.75rem;
+}
+
+html[data-redesign="true"] .rd-rpc-strip-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.1rem;
+}
+
+html[data-redesign="true"] .rd-rpc-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+html[data-redesign="true"] .rd-rpc-field-grow {
+  flex: 1 1 12rem;
+}
+
+html[data-redesign="true"] .rd-rpc-k {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+html[data-redesign="true"] .rd-rpc-v {
+  font-size: 0.8125rem;
+  color: var(--foreground);
+}
+
+html[data-redesign="true"] .rd-rpc-v-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: min(28rem, 55vw);
+}
+
+html[data-redesign="true"] .rd-rpc-explorer {
+  margin-left: auto;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--foreground);
+}
+
+html[data-redesign="true"] .rd-rpc-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+html[data-redesign="true"] .rd-copy-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--foreground);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.45rem;
+  cursor: pointer;
+  transition: border-color var(--rd-dur-micro) var(--rd-ease-enter);
+}
+
+html[data-redesign="true"] .rd-copy-btn:hover {
+  border-color: var(--foreground);
+}
+
+/* Quick answer — first body block */
+html[data-redesign="true"] .rd-quick-answer {
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.1rem 1.05rem;
+  border-left: 3px solid var(--accent-strong);
+  background: linear-gradient(90deg, var(--accent-soft) 0%, transparent 72%);
+}
+
+html[data-redesign="true"] .rd-quick-answer-label {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+html[data-redesign="true"] .rd-quick-answer-body {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--foreground);
+}
+
+html[data-redesign="true"] .rd-quick-answer-body p {
+  margin: 0;
+}
+
+html[data-redesign="true"] .rd-quick-answer-body a {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

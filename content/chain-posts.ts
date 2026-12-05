@@ -1,6 +1,21 @@
 import chainRegistry from "@/content/blockchain-content-registry.json";
 import { defaultAuthor } from "@/content/authors";
+import { lineaGuide } from "@/content/chain-guides/linea";
+import { getChainNetworkBySlug } from "@/content/chain-networks";
 import { postSchema, type Post } from "@/lib/content/schemas";
+
+const editorialGuides: Record<
+  string,
+  {
+    excerpt: string;
+    html: string;
+    quickAnswer: string;
+    updatedAt: string;
+    liveFeeChainSlug: string;
+  }
+> = {
+  [lineaGuide.slug]: lineaGuide,
+};
 
 type ChainRegistryItem = {
   name: string;
@@ -59,6 +74,13 @@ function angleDrivenIntro(chain: ChainRegistryItem) {
   }. Unlike a generic fee explainer, this guide focuses on how ${chain.name} prices computation and data so you can decide whether to transact now, wait, or route through a related network.`;
 }
 
+function quickAnswerFor(chain: ChainRegistryItem) {
+  const isL2 = /layer 2|rollup/i.test(chain.ecosystem);
+  return `${chain.name} fees move with demand, contract complexity, and wallet gas settings. A simple ${chain.nativeToken} transfer is usually cheaper than a swap, approval, mint, or bridge because those actions execute more contract logic${
+    isL2 ? " and may include settlement-related data costs on Ethereum" : ""
+  }. Check the <a href="/charts">live multichain tracker</a> and confirm the final wallet estimate before signing.`;
+}
+
 function htmlFor(chain: ChainRegistryItem) {
   const angles = chain.angles.map((angle) => `<li>${angle}</li>`).join("");
   const related = relatedLinks(chain);
@@ -66,11 +88,6 @@ function htmlFor(chain: ChainRegistryItem) {
 
   return `
     <p>${angleDrivenIntro(chain)}</p>
-
-    <h2>Quick answer</h2>
-    <p>${chain.name} fees move with demand, contract complexity, and wallet gas settings. A simple ${chain.nativeToken} transfer is usually cheaper than a swap, approval, mint, or bridge because those actions execute more contract logic${
-      isL2 ? " and may include settlement-related data costs on Ethereum" : ""
-    }. Check the <a href="/charts">live multichain tracker</a> and confirm the final wallet estimate before signing.</p>
 
     <h2>How ${chain.name} gas fees work</h2>
     <p>${chain.name} is categorized as <strong>${chain.ecosystem}</strong>. Fee model: ${chain.feeModel}</p>
@@ -119,15 +136,23 @@ function htmlFor(chain: ChainRegistryItem) {
   `;
 }
 
-export const chainPosts: Post[] = publishedChains.map((chain) =>
-  postSchema.parse({
+export const chainPosts: Post[] = publishedChains.map((chain) => {
+  const slug = postSlugFor(chain);
+  const editorial = editorialGuides[slug];
+  const network = getChainNetworkBySlug(chain.slug);
+
+  return postSchema.parse({
     sourceId: undefined,
-    slug: postSlugFor(chain),
+    slug,
     title: titleFor(chain),
-    excerpt: `${chain.name} gas fees are paid in ${chain.nativeToken}. Learn the fee model, what changes costs, and how to compare ${chain.name} with related networks before you transact.`,
-    html: htmlFor(chain),
+    excerpt:
+      editorial?.excerpt ??
+      `${chain.name} gas fees are paid in ${chain.nativeToken}. Learn the fee model, what changes costs, and how to compare ${chain.name} with related networks before you transact.`,
+    html: editorial?.html ?? htmlFor(chain),
+    quickAnswer: editorial?.quickAnswer ?? quickAnswerFor(chain),
+    liveFeeChainSlug: editorial?.liveFeeChainSlug ?? (network ? chain.slug : undefined),
     publishedAt: "2026-04-25",
-    updatedAt: "2026-12-05",
+    updatedAt: editorial?.updatedAt ?? "2026-12-05",
     author: defaultAuthor.name,
     categories: [chain.ecosystem, "Gas Fees"],
     tags: [chain.slug, chain.nativeToken.toLowerCase(), "gas fees", "blockchain fees"],
@@ -140,7 +165,9 @@ export const chainPosts: Post[] = publishedChains.map((chain) =>
     cleanupStatus: "preserve",
     seo: {
       title: `${titleFor(chain)} | Fee Model, Costs, and Tracking`,
-      description: `${chain.name} gas fees explained: ${chain.nativeToken} fee model, cost drivers, transaction ladder, and links to the live tracker and ${chain.name} hub.`,
+      description:
+        editorial?.excerpt ??
+        `${chain.name} gas fees explained: ${chain.nativeToken} fee model, cost drivers, transaction ladder, and links to the live tracker and ${chain.name} hub.`,
     },
-  }),
-);
+  });
+});
