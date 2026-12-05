@@ -3,6 +3,7 @@ import wordpressPosts from "@/docs/migration/import/wordpress-posts.json";
 import wordpressTags from "@/docs/migration/import/wordpress-tags.json";
 import { chainPosts } from "@/content/chain-posts";
 import { findAffiliatePartnerByUrl } from "@/content/affiliates";
+import { TREZOR_AFFILIATE_HREF } from "@/content/trezor-offer";
 import { resolveLegacyInternalPath } from "@/content/link-rewrites";
 import { postSchema, type Post } from "@/lib/content/schemas";
 
@@ -73,6 +74,11 @@ function rewriteAnchorTag(tag: string) {
   }
 
   const partner = findAffiliatePartnerByUrl(href);
+  // Normalize every Trezor click URL to the canonical offer (no file_id variants).
+  if (partner?.id === "trezor") {
+    href = TREZOR_AFFILIATE_HREF;
+  }
+
   let nextTag = tag.replace(/href=["'][^"']*["']/i, `href="${href}"`);
 
   if (partner) {

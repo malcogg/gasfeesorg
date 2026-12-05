@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { AffiliateClickTracker } from "@/components/affiliate/affiliate-click-tracker";
 import { AffiliateDisclosure } from "@/components/affiliate/affiliate-disclosure";
+import { TrezorMidBanner } from "@/components/affiliate/trezor-mid-banner";
 import { TrezorSidebar } from "@/components/affiliate/trezor-sidebar";
 import { ContentImage } from "@/components/content-image";
 import { JsonLd } from "@/components/json-ld";
@@ -9,6 +10,7 @@ import { ArticleHero } from "@/components/redesign/article-hero";
 import { articleContainsAffiliateLinks } from "@/content/posts";
 import { isGoneSlug } from "@/content/gone";
 import { getPost, indexablePosts, postsForSlugs, relatedChainGuides } from "@/lib/content";
+import { splitHtmlAtMidpoint } from "@/lib/content/split-html";
 import { isRedesignEnabled } from "@/lib/redesign/flag";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { articleSchema, breadcrumbSchema } from "@/lib/seo/schema";
@@ -52,6 +54,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const suggestedGuides = relatedChainGuides(post.slug, 8);
   const showAffiliateDisclosure = articleContainsAffiliateLinks(post);
   const redesign = isRedesignEnabled();
+  const { before: htmlBefore, after: htmlAfter } = splitHtmlAtMidpoint(post.html);
 
   if (redesign) {
     return (
@@ -77,10 +80,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-12">
           <div className="min-w-0">
-            <div
-              className="wordpress-content border-y border-line py-10"
-              dangerouslySetInnerHTML={{ __html: post.html }}
-            />
+            <div className="wordpress-content border-y border-line py-10">
+              <div dangerouslySetInnerHTML={{ __html: htmlBefore }} />
+              <TrezorMidBanner />
+              {htmlAfter ? <div dangerouslySetInnerHTML={{ __html: htmlAfter }} /> : null}
+            </div>
 
             <aside className="mt-10">
               <div className="flex flex-wrap items-end justify-between gap-3">
@@ -162,10 +166,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         className="mt-10 w-full object-cover"
         priority
       />
-      <div
-        className="wordpress-content mt-10 border-y border-line py-10"
-        dangerouslySetInnerHTML={{ __html: post.html }}
-      />
+      <div className="wordpress-content mt-10 border-y border-line py-10">
+        <div dangerouslySetInnerHTML={{ __html: htmlBefore }} />
+        <TrezorMidBanner />
+        {htmlAfter ? <div dangerouslySetInnerHTML={{ __html: htmlAfter }} /> : null}
+      </div>
       {showAffiliateDisclosure ? (
         <div className="mt-8">
           <AffiliateDisclosure detail="This article includes affiliate links, including hardware wallet offers where noted." />

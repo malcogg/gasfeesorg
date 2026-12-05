@@ -19,7 +19,7 @@ export const affiliatePartners: AffiliatePartner[] = [
     id: "trezor",
     name: "Trezor",
     category: "hardware-wallet",
-    baseUrl: "https://affil.trezor.io/",
+    baseUrl: "https://affil.trezor.io/aff_c?offer_id=399&aff_id=9823",
     matchHosts: ["affil.trezor.io"],
     disclosure:
       "Some hardware wallet links (including Trezor) are affiliate links. We may earn a commission if you purchase through them.",
