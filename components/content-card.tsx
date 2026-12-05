@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ContentImage } from "@/components/content-image";
+import { CONTENT_IMAGES_ENABLED } from "@/lib/content/media";
 
 export function ContentCard({
   eyebrow,
@@ -17,12 +18,14 @@ export function ContentCard({
     alt?: string;
   };
 }) {
+  const showImage = CONTENT_IMAGES_ENABLED && Boolean(image?.src);
+
   return (
     <Link
       href={href}
       className="group block overflow-hidden rounded-3xl border border-line bg-surface transition hover:-translate-y-0.5 hover:border-accent hover:shadow-sm"
     >
-      {image ? (
+      {showImage && image ? (
         <ContentImage
           src={image.src}
           alt={image.alt}

@@ -106,21 +106,11 @@ function rewriteWordPressHtml(html: string) {
     .replace(/<svg[\s\S]*?<\/svg>/gi, "");
 }
 
-function escapeHtml(value = "") {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
 function replaceImportedImages(html: string) {
-  return html.replace(/<img[^>]*>/gi, (imageTag) => {
-    const altMatch = imageTag.match(/alt=["']([^"']*)["']/i);
-    const alt = escapeHtml(altMatch?.[1] || "Imported article image");
-
-    return `<figure class="wordpress-image-placeholder" role="img" aria-label="${alt}"><div><span>GasFees.org</span><strong>Image update in progress</strong><small>The original WordPress media is being reconnected.</small></div></figure>`;
-  });
+  // Drop WP media until replacement assets are ready — no "image update" placeholders in articles.
+  return html
+    .replace(/<figure\b[^>]*class=["'][^"']*wordpress-image-placeholder[^"']*["'][^>]*>[\s\S]*?<\/figure>/gi, "")
+    .replace(/<img[^>]*>/gi, "");
 }
 
 function extractFirstImage(html: string) {

@@ -40,6 +40,12 @@ export function ContentImage({
   const [failed, setFailed] = useState(false);
   const usePlaceholder = failed || shouldUsePlaceholder(src);
 
+  // While media is gated off, only full-bleed hero atmosphere is allowed — never
+  // render "Image update in progress" cards in articles or listings.
+  if (!CONTENT_IMAGES_ENABLED && !fullBleed) {
+    return null;
+  }
+
   if (!usePlaceholder && src) {
     return (
       // Imported WordPress images remain remote until the media migration is finalized.
@@ -76,22 +82,5 @@ export function ContentImage({
     );
   }
 
-  return (
-    <div
-      className={`flex aspect-[16/9] flex-col justify-between overflow-hidden rounded-3xl border border-line bg-[linear-gradient(135deg,#fffaf0_0%,#dff3ef_55%,#f4efe7_100%)] p-6 ${className}`}
-      role="img"
-      aria-label={alt || `${title} placeholder image`}
-    >
-      <div className="flex items-center justify-between gap-4">
-        <span className="rounded-full bg-surface/80 px-3 py-1 font-mono text-[0.65rem] font-semibold tracking-[0.18em] text-accent-strong uppercase">
-          {eyebrow}
-        </span>
-        <span className="h-10 w-10 rounded-full border border-accent/30 bg-surface/70" />
-      </div>
-      <div>
-        <p className="max-w-md text-2xl font-semibold tracking-tight text-accent-strong">{title}</p>
-        <p className="mt-2 text-sm font-medium text-muted">Image update in progress</p>
-      </div>
-    </div>
-  );
+  return null;
 }

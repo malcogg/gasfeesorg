@@ -4,7 +4,6 @@ import { AffiliateClickTracker } from "@/components/affiliate/affiliate-click-tr
 import { AffiliateDisclosure } from "@/components/affiliate/affiliate-disclosure";
 import { TrezorMidBanner } from "@/components/affiliate/trezor-mid-banner";
 import { TrezorSidebar } from "@/components/affiliate/trezor-sidebar";
-import { ContentImage } from "@/components/content-image";
 import { JsonLd } from "@/components/json-ld";
 import { ArticleHero } from "@/components/redesign/article-hero";
 import { ArticleScrollBar } from "@/components/redesign/article-scroll-bar";
@@ -180,14 +179,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <AffiliateDisclosure />
         </div>
       ) : null}
-      <ContentImage
-        src={post.image?.src}
-        alt={post.image?.alt}
-        title={post.title}
-        eyebrow={post.categories[0] ?? "Guide"}
-        className="mt-10 w-full object-cover"
-        priority
-      />
       {liveNetwork ? (
         <div className="mt-8">
           <ChainRpcStrip network={liveNetwork} />
