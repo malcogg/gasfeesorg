@@ -34,7 +34,10 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
-const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+/** Public GSC meta token (override via NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION if needed). */
+const googleSiteVerification =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ??
+  "Zkymhm9YrfpSbv_J1nw7Z8XFVEBVYCgTEM5vDGoMeEQ";
 const redesign = isRedesignEnabled();
 
 export const metadata: Metadata = {
@@ -58,11 +61,9 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [absoluteOgDefault()],
   },
-  verification: googleSiteVerification
-    ? {
-        google: googleSiteVerification,
-      }
-    : undefined,
+  verification: {
+    google: googleSiteVerification,
+  },
 };
 
 function absoluteOgDefault() {
