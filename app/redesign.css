@@ -1,0 +1,106 @@
+/* Redesign tokens — applied when <html data-redesign="true"> */
+
+html[data-redesign="true"] {
+  --background: #0b0e14;
+  --foreground: #e6eaf2;
+  --muted: #8b95a7;
+  --line: #1e2636;
+  --surface: #121723;
+  --surface-alt: #182033;
+  --accent: #7c5cff;
+  --accent-strong: #9b84ff;
+  --accent-soft: rgba(124, 92, 255, 0.16);
+  --accent-cyan: #22d3ee;
+  --gas-low: #22c55e;
+  --gas-med: #f59e0b;
+  --gas-high: #ef4444;
+  --radius-control: 12px;
+  --radius-card: 16px;
+  --hero-glow: radial-gradient(ellipse at 50% -20%, rgba(124, 92, 255, 0.22), transparent 55%);
+  color-scheme: dark;
+}
+
+html[data-redesign="true"][data-theme="light"] {
+  --background: #f5f7fb;
+  --foreground: #0f172a;
+  --muted: #5b6578;
+  --line: #d7dde8;
+  --surface: #ffffff;
+  --surface-alt: #eef1f7;
+  --accent: #6b4eff;
+  --accent-strong: #5538e8;
+  --accent-soft: rgba(107, 78, 255, 0.12);
+  --accent-cyan: #0891b2;
+  --gas-low: #16a34a;
+  --gas-med: #d97706;
+  --gas-high: #dc2626;
+  --hero-glow: radial-gradient(ellipse at 50% -20%, rgba(107, 78, 255, 0.14), transparent 55%);
+  color-scheme: light;
+}
+
+html[data-redesign="true"] body {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+html[data-redesign="true"] .font-mono,
+html[data-redesign="true"] .tabular-nums {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-redesign="true"] .rd-glass {
+  background: color-mix(in oklab, var(--surface) 88%, transparent);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+}
+
+html[data-redesign="true"] .rd-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+html[data-redesign="true"] .rd-hero-glow {
+  background-image: var(--hero-glow);
+}
+
+html[data-redesign="true"] :focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-redesign="true"] .rd-live-dot {
+    animation: none !important;
+  }
+}
+
+html[data-redesign="true"] .rd-live-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent-cyan) 60%, transparent);
+  animation: rd-pulse 1.8s ease-out infinite;
+}
+
+@keyframes rd-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent-cyan) 55%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* Redesign content typography overrides */
+html[data-redesign="true"] .wordpress-content a {
+  color: var(--accent-strong);
+}
+
+html[data-redesign="true"] .wordpress-content .wordpress-image-placeholder {
+  background: linear-gradient(135deg, var(--surface) 0%, var(--surface-alt) 55%, var(--accent-soft) 100%);
+}
