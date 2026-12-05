@@ -4,7 +4,7 @@ import { Reveal } from "@/components/redesign/reveal";
 import { getChainNetworkBySlug } from "@/content/chain-networks";
 import type { Blockchain, Post } from "@/lib/content/schemas";
 
-/** Editorial chain hub — single-column, list-led, no mosaic/cards. */
+/** Editorial chain hub — facts + 2-column guides, FAQ centered at the bottom. */
 export function BlockchainHub({
   blockchain,
   posts,
@@ -88,28 +88,34 @@ export function BlockchainHub({
           <p>Start with these {blockchain.name} fee explainers.</p>
         </div>
         {posts.length ? (
-          <ol className="rd-hub-guide-list">
+          <div className="rd-hub-guide-grid">
             {posts.map((post, index) => (
-              <Reveal key={post.slug} as="li" className="rd-hub-guide-item" delayMs={Math.min(index * 24, 200)}>
+              <Reveal key={post.slug} className="rd-hub-guide-panel" delayMs={Math.min(index * 24, 200)}>
                 <span className="rd-hub-guide-rank" aria-hidden>
-                  {index + 1}.
+                  {String(index + 1).padStart(2, "0")}
                 </span>
-                <div>
-                  <Link href={`/${post.slug}`} className="rd-hub-guide-link">
-                    {post.title}
-                  </Link>
-                  <p className="rd-hub-guide-excerpt">{post.excerpt}</p>
-                </div>
+                <Link href={`/${post.slug}`} className="rd-hub-guide-link">
+                  {post.title}
+                </Link>
+                <p className="rd-hub-guide-excerpt">{post.excerpt}</p>
               </Reveal>
             ))}
-          </ol>
+          </div>
         ) : (
           <p className="rd-hub-empty">No dedicated guides yet — check the live tracker meanwhile.</p>
         )}
       </section>
 
-      <section className="rd-hub-section">
-        <div className="rd-hub-section-head">
+      <section className="rd-hub-section rd-hub-next">
+        <h2>Next step</h2>
+        <p>
+          Read a guide, then confirm the live estimate in your wallet. Compare networks on the{" "}
+          <Link href="/charts">multichain tracker</Link>.
+        </p>
+      </section>
+
+      <section className="rd-hub-section rd-hub-faq-section">
+        <div className="rd-hub-section-head rd-hub-section-head-center">
           <h2>FAQ</h2>
           <p>Short answers for the two questions people ask first.</p>
         </div>
@@ -123,14 +129,6 @@ export function BlockchainHub({
             <dd>{blockchain.chainType}</dd>
           </div>
         </dl>
-      </section>
-
-      <section className="rd-hub-section rd-hub-next">
-        <h2>Next step</h2>
-        <p>
-          Read a guide, then confirm the live estimate in your wallet. Compare networks on the{" "}
-          <Link href="/charts">multichain tracker</Link>.
-        </p>
       </section>
     </div>
   );
