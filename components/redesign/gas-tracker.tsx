@@ -19,6 +19,7 @@ import { useEvmGasFees, useRelativeUpdatedLabel } from "@/hooks/use-evm-gas-fees
 import { trackEvent } from "@/lib/analytics/events";
 import { formatGwei, formatUsd, relativeTimeLabel } from "@/lib/gas/format";
 import type { GasFeeQuote } from "@/lib/gas/types";
+import { filterSearchInput, SEARCH_QUERY_MAX_LENGTH } from "@/lib/search/sanitize";
 
 type SortKey =
   | "name"
@@ -235,7 +236,10 @@ export function RedesignGasTracker() {
               <Search className="h-4 w-4 text-muted" />
               <input
                 value={query}
-                onChange={(event) => setQuery(event.target.value)}
+                maxLength={SEARCH_QUERY_MAX_LENGTH}
+                autoComplete="off"
+                spellCheck={false}
+                onChange={(event) => setQuery(filterSearchInput(event.target.value))}
                 placeholder="Search chains..."
                 className="w-full min-w-0 bg-transparent text-sm text-foreground outline-none placeholder:text-muted lg:w-72"
               />

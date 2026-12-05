@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { trackEvent } from "@/lib/analytics/events";
+import { filterSearchInput, sanitizeSearchQuery, SEARCH_QUERY_MAX_LENGTH } from "@/lib/search/sanitize";
 
 export function SearchBox({
   defaultValue = "",
@@ -12,11 +13,12 @@ export function SearchBox({
   large?: boolean;
 }) {
   const router = useRouter();
-  const [query, setQuery] = useState(defaultValue);
+  const [query, setQuery] = useState(() => filterSearchInput(defaultValue));
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const value = query.trim();
+    const value = sanitizeSearchQuery(query);
+    setQuery(value);
     trackEvent("search_submit", {
       query: value || "(empty)",
       placement: large ? "home_hero" : "search_box",
@@ -37,8 +39,22 @@ export function SearchBox({
       </label>
       <input
         id="site-search"
+        name="q"
+        type="search"
         value={query}
-        onChange={(event) => setQuery(event.target.value)}
+        maxLength={SEARCH_QUERY_MAX_LENGTH}
+        autoComplete="off"
+        autoCorrect="off"
+        spellCheck={false}
+        inputMode="search"
+        pattern={`[A-Za-z0-9\\s\\-_'",.?+]{0,${SEARCH_QUERY_MAX_LENGTH}}`}
+        title="Letters, numbers, and basic punctuation only (max 80 characters)"
+        onChange={(event) => setQuery(filterSearchInput(event.target.value))}
+        onPaste={(event) => {
+          event.preventDefault();
+          const pasted = event.clipboardData.getData("text");
+          setQuery(filterSearchInput(`${query}${pasted}`));
+        }}
         placeholder="Search gas fees, chains, guides, tools..."
         className={`min-w-0 flex-1 bg-transparent px-5 text-foreground outline-none placeholder:text-muted ${
           large ? "h-14 text-lg" : "h-11 text-base"

@@ -15,6 +15,7 @@ import { useMemo, useState } from "react";
 import { useEvmGasFees } from "@/hooks/use-evm-gas-fees";
 import { trackEvent } from "@/lib/analytics/events";
 import type { GasFeeQuote } from "@/lib/gas/types";
+import { filterSearchInput, SEARCH_QUERY_MAX_LENGTH } from "@/lib/search/sanitize";
 
 type SortKey =
   | "name"
@@ -230,7 +231,10 @@ export function GasFeesTable() {
               <Search className={`h-4 w-4 ${mutedClass}`} />
               <input
                 value={query}
-                onChange={(event) => setQuery(event.target.value)}
+                maxLength={SEARCH_QUERY_MAX_LENGTH}
+                autoComplete="off"
+                spellCheck={false}
+                onChange={(event) => setQuery(filterSearchInput(event.target.value))}
                 placeholder="Search chains..."
                 className="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-slate-500 lg:w-72"
               />
