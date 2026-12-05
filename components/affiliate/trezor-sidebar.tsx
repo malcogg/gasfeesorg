@@ -7,7 +7,7 @@ import { trezorOffer } from "@/content/trezor-offer";
 export function TrezorSidebar({ className = "" }: { className?: string }) {
   return (
     <aside
-      className={`rd-card sticky top-24 overflow-hidden ${className}`.trim()}
+      className={`rd-card overflow-hidden ${className}`.trim()}
       data-affiliate-sidebar="trezor"
     >
       <AffiliateLink

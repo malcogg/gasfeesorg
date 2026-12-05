@@ -372,67 +372,82 @@ html[data-redesign="true"] .rd-hero-fee-chip strong {
   font-weight: 650;
 }
 
-/* RPC strip under hero */
-html[data-redesign="true"] .rd-rpc-strip {
-  margin-bottom: 1.25rem;
-  border: 1px solid var(--line);
-  background: var(--surface-alt);
-  padding: 0.85rem 1rem 0.75rem;
+/* Hero network RPC pill (bottom-right) */
+html[data-redesign="true"] .rd-rpc-pill {
+  width: 100%;
+  max-width: 26rem;
+  margin-left: auto;
+  padding: 0.7rem 0.9rem 0.65rem;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 999px;
+  background: rgb(18 18 18 / 0.72);
+  color: rgb(255 255 255 / 0.92);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.28);
 }
 
-html[data-redesign="true"] .rd-rpc-strip-inner {
+@media (max-width: 1023px) {
+  html[data-redesign="true"] .rd-rpc-pill {
+    max-width: none;
+    border-radius: 1.25rem;
+  }
+}
+
+html[data-redesign="true"] .rd-rpc-pill-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1.1rem;
+  gap: 0.55rem 0.85rem;
 }
 
-html[data-redesign="true"] .rd-rpc-field {
+html[data-redesign="true"] .rd-rpc-pill-field {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
   min-width: 0;
 }
 
-html[data-redesign="true"] .rd-rpc-field-grow {
-  flex: 1 1 12rem;
+html[data-redesign="true"] .rd-rpc-pill-field-rpc {
+  flex: 1 1 9rem;
 }
 
-html[data-redesign="true"] .rd-rpc-k {
+html[data-redesign="true"] .rd-rpc-pill .rd-rpc-k {
   font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.65rem;
-  font-weight: 600;
+  font-size: 0.58rem;
+  font-weight: 650;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: rgb(255 255 255 / 0.55);
 }
 
-html[data-redesign="true"] .rd-rpc-v {
-  font-size: 0.8125rem;
-  color: var(--foreground);
+html[data-redesign="true"] .rd-rpc-pill .rd-rpc-v {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  color: rgb(255 255 255 / 0.95);
 }
 
-html[data-redesign="true"] .rd-rpc-v-ellipsis {
+html[data-redesign="true"] .rd-rpc-pill .rd-rpc-v-ellipsis {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  max-width: min(28rem, 55vw);
+  max-width: min(11rem, 42vw);
 }
 
-html[data-redesign="true"] .rd-rpc-explorer {
+html[data-redesign="true"] .rd-rpc-pill .rd-rpc-explorer {
   margin-left: auto;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
-  color: var(--foreground);
+  color: rgb(255 255 255 / 0.9);
 }
 
-html[data-redesign="true"] .rd-rpc-note {
-  margin: 0.55rem 0 0;
-  font-size: 0.75rem;
-  line-height: 1.45;
-  color: var(--muted);
+html[data-redesign="true"] .rd-rpc-pill .rd-rpc-note {
+  margin: 0.45rem 0 0;
+  padding: 0 0.15rem;
+  font-size: 0.65rem;
+  line-height: 1.4;
+  color: rgb(255 255 255 / 0.55);
 }
 
 html[data-redesign="true"] .rd-copy-btn {
@@ -450,6 +465,31 @@ html[data-redesign="true"] .rd-copy-btn {
 
 html[data-redesign="true"] .rd-copy-btn:hover {
   border-color: var(--foreground);
+}
+
+html[data-redesign="true"] .rd-copy-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.35);
+  color: rgb(255 255 255 / 0.9);
+  cursor: pointer;
+  transition:
+    border-color var(--rd-dur-micro) var(--rd-ease-enter),
+    background var(--rd-dur-micro) var(--rd-ease-enter);
+}
+
+html[data-redesign="true"] .rd-copy-icon:hover {
+  border-color: rgb(255 255 255 / 0.55);
+  background: rgb(0 0 0 / 0.5);
+}
+
+html[data-redesign="true"] .rd-article-sidebar {
+  align-self: start;
 }
 
 /* Quick answer — first body block */

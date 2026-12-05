@@ -88,11 +88,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <HeroFeeChip chainId={liveNetwork.chainId} chainLabel={liveNetwork.name} />
             ) : undefined
           }
+          networkPill={liveNetwork ? <ChainRpcStrip network={liveNetwork} /> : undefined}
         />
 
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-12">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
           <div className="min-w-0">
-            {liveNetwork ? <ChainRpcStrip network={liveNetwork} /> : null}
             {post.quickAnswer ? <QuickAnswer answerHtml={post.quickAnswer} /> : null}
             <div className="wordpress-content border-y border-line py-10">
               <div dangerouslySetInnerHTML={{ __html: htmlBefore }} />
@@ -136,7 +136,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </div>
           </div>
 
-          <div className="lg:pb-16">
+          {/* Sticky on lg+: column stretches with the grid row so sticky has travel room */}
+          <div className="rd-article-sidebar lg:sticky lg:top-24 lg:z-10 lg:pb-16">
             <TrezorSidebar />
           </div>
         </div>
