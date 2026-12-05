@@ -386,8 +386,27 @@ html[data-redesign="true"][data-theme="light"] .rd-article-hero-tag {
 }
 
 html[data-redesign="true"] .rd-article-hero-tag-sep {
-  opacity: 0.45;
+  letter-spacing: 0;
+  opacity: 0.5;
   font-weight: 500;
+  padding: 0 0.05rem;
+}
+
+@media (max-width: 767px) {
+  html[data-redesign="true"] .rd-article-hero-stage {
+    min-height: 0;
+  }
+
+  html[data-redesign="true"] .rd-article-hero-tag {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    padding: 0.3rem 0.7rem;
+  }
+
+  html[data-redesign="true"] .rd-hero-fee-chip {
+    font-size: 0.75rem;
+    max-width: 100%;
+  }
 }
 
 html[data-redesign="true"] .rd-article-hero-title {
@@ -771,6 +790,7 @@ html[data-redesign="true"][data-theme="light"] .rd-rpc-strip .rd-rpc-note {
 html[data-redesign="true"] .rd-rpc-strip .rd-copy-icon {
   width: 1.35rem;
   height: 1.35rem;
+  flex: 0 0 auto;
   margin-left: 0.1rem;
   border: 0;
   border-radius: 0.35rem;
@@ -786,6 +806,61 @@ html[data-redesign="true"] .rd-rpc-strip .rd-copy-icon:hover {
 
 html[data-redesign="true"][data-theme="light"] .rd-rpc-strip .rd-copy-icon:hover {
   background: rgb(15 23 42 / 0.06);
+}
+
+/* Mobile: stack network fields as clean rows — no overlap, no fake boxes */
+@media (max-width: 1023px) {
+  html[data-redesign="true"] .rd-article-hero-network {
+    padding-top: 0.25rem;
+    border-top: 1px solid rgb(255 255 255 / 0.12);
+  }
+
+  html[data-redesign="true"][data-theme="light"] .rd-article-hero-network {
+    border-top-color: rgb(15 23 42 / 0.1);
+  }
+
+  html[data-redesign="true"] .rd-rpc-strip-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.7rem;
+  }
+
+  html[data-redesign="true"] .rd-rpc-divider {
+    display: none;
+  }
+
+  html[data-redesign="true"] .rd-rpc-field,
+  html[data-redesign="true"] .rd-rpc-field-rpc {
+    display: grid;
+    grid-template-columns: 4.75rem minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: 0.55rem;
+    width: 100%;
+    min-width: 0;
+    white-space: normal;
+    background: transparent;
+  }
+
+  html[data-redesign="true"] .rd-rpc-strip .rd-rpc-k {
+    padding-top: 0.15rem;
+  }
+
+  html[data-redesign="true"] .rd-rpc-strip .rd-rpc-v-full {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    line-height: 1.45;
+  }
+
+  html[data-redesign="true"] .rd-rpc-strip .rd-rpc-explorer {
+    display: inline-flex;
+    width: fit-content;
+    margin-left: 5.3rem;
+  }
+
+  html[data-redesign="true"] .rd-rpc-strip .rd-rpc-note {
+    margin-top: 0.75rem;
+  }
 }
 
 html[data-redesign="true"] .rd-copy-btn {

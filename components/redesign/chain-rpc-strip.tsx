@@ -1,7 +1,7 @@
 import { CopyButton } from "@/components/ui/copy-button";
 import type { ChainNetworkInfo } from "@/content/chain-networks";
 
-/** Flat network details for article heroes — spaced single row, full RPC, ghost copy icons. */
+/** Flat network details for article heroes — roomy desktop row, stacked mobile rows. */
 export function ChainRpcStrip({ network }: { network: ChainNetworkInfo }) {
   const rpc = network.publicRpcUrls[0];
   if (!rpc) return null;

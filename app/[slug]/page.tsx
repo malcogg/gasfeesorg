@@ -98,7 +98,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           networkPill={liveNetwork ? <ChainRpcStrip network={liveNetwork} /> : undefined}
         />
 
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-8 md:gap-10 md:py-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
           <div className="min-w-0">
             {post.quickAnswer ? <QuickAnswer answerHtml={post.quickAnswer} /> : null}
             <div className="wordpress-content border-y border-line py-10">
