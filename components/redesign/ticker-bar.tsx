@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ChainIcon } from "@/components/redesign/chain-icon";
 import { LiveDot } from "@/components/redesign/live-dot";
 import { useEvmGasFees, useRelativeUpdatedLabel } from "@/hooks/use-evm-gas-fees";
 import { formatGweiWithUnit, formatUsd } from "@/lib/gas/format";
@@ -15,34 +16,35 @@ export function TickerBar() {
     .sort((a, b) => TICKER_CHAIN_IDS.indexOf(a.chainId) - TICKER_CHAIN_IDS.indexOf(b.chainId));
 
   return (
-    <div className="border-b border-line bg-background/90">
-      <div className="mx-auto flex max-w-7xl items-center gap-4 overflow-x-auto px-5 py-2.5 [scrollbar-width:none]">
-        <div className="flex shrink-0 items-center gap-2">
-          <LiveDot />
+    <div className="rd-ticker border-b border-line bg-background/90">
+      <div className="rd-ticker-inner mx-auto flex max-w-7xl items-stretch gap-0 overflow-x-auto px-5 [scrollbar-width:none]">
+        <div className="rd-ticker-live flex shrink-0 items-center gap-2 pr-4">
+          <LiveDot showLabel={false} />
           <span className="font-mono text-[0.65rem] font-semibold tracking-[0.18em] text-muted uppercase">
             Live
           </span>
         </div>
 
-        <div className="flex min-w-0 flex-1 items-center gap-5">
+        <div className="rd-ticker-chains flex min-w-0 flex-1 items-stretch">
           {isLoading && !data ? (
-            <p className="font-mono text-xs text-muted">Loading fees…</p>
+            <p className="flex items-center px-3 font-mono text-xs text-muted">Loading fees…</p>
           ) : isError && !data ? (
-            <p className="font-mono text-xs text-muted">Fees temporarily unavailable</p>
+            <p className="flex items-center px-3 font-mono text-xs text-muted">Fees temporarily unavailable</p>
           ) : (
             chains.map((chain) => (
-              <div key={chain.chainId} className="flex shrink-0 items-baseline gap-2 font-mono text-xs">
-                <span className="text-muted">{chain.shortName}</span>
-                <span className="tabular-nums text-foreground">
+              <div key={chain.chainId} className="rd-ticker-item">
+                <ChainIcon chainId={chain.chainId} size={16} />
+                <span className="rd-ticker-name">{chain.shortName}</span>
+                <span className="rd-ticker-gwei tabular-nums">
                   {formatGweiWithUnit(chain.proposeGasPrice)}
                 </span>
-                <span className="tabular-nums text-muted">{formatUsd(chain.transferCostUsd)}</span>
+                <span className="rd-ticker-usd tabular-nums">{formatUsd(chain.transferCostUsd)}</span>
               </div>
             ))
           )}
         </div>
 
-        <div className="ml-auto flex shrink-0 items-center gap-3">
+        <div className="rd-ticker-meta ml-auto flex shrink-0 items-center gap-3 pl-4">
           <span className="hidden font-mono text-[0.65rem] text-muted sm:inline">
             {data?.updatedAt ? `updated ${updatedLabel}` : "—"}
           </span>

@@ -950,6 +950,60 @@ html[data-redesign="true"] .rd-quick-answer-body a {
   text-underline-offset: 3px;
 }
 
+/* ——— Homepage live ticker ——— */
+html[data-redesign="true"] .rd-ticker-inner {
+  min-height: 2.65rem;
+}
+
+html[data-redesign="true"] .rd-ticker-live {
+  border-right: 1px solid var(--line);
+}
+
+html[data-redesign="true"] .rd-ticker-chains {
+  min-height: inherit;
+}
+
+html[data-redesign="true"] .rd-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 0 0 auto;
+  min-height: inherit;
+  padding: 0.55rem 0.9rem;
+  border-right: 1px solid var(--line);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+html[data-redesign="true"] .rd-ticker-item:last-child {
+  border-right: 0;
+}
+
+html[data-redesign="true"] .rd-ticker-meta {
+  border-left: 1px solid var(--line);
+}
+
+html[data-redesign="true"] .rd-chain-icon {
+  flex: 0 0 auto;
+  border-radius: 999px;
+}
+
+html[data-redesign="true"] .rd-ticker-name {
+  color: var(--muted);
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+html[data-redesign="true"] .rd-ticker-gwei {
+  color: var(--foreground);
+  font-weight: 650;
+}
+
+html[data-redesign="true"] .rd-ticker-usd {
+  color: var(--muted);
+}
+
 /* ——— Blockchains index: HN-style list ——— */
 html[data-redesign="true"] .rd-hn-eyebrow {
   margin: 0;
