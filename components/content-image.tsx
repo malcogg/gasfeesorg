@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { CONTENT_IMAGES_ENABLED } from "@/lib/content/media";
 
 const unreliableImageHosts = ["old.gasfees.org"];
 
 function shouldUsePlaceholder(src?: string) {
+  if (!CONTENT_IMAGES_ENABLED) return true;
   if (!src) return true;
 
   try {
