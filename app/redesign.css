@@ -372,6 +372,105 @@ html[data-redesign="true"] .rd-hero-fee-chip strong {
   font-weight: 650;
 }
 
+/* Fixed article scroll bar — sits under sticky navbar after hero exits */
+html[data-redesign="true"] .rd-article-scroll-bar {
+  position: fixed;
+  top: 3.5rem;
+  left: 0;
+  right: 0;
+  z-index: 35;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+  transform: translateY(-110%);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--rd-dur-standard) var(--rd-ease-enter),
+    opacity var(--rd-dur-micro) var(--rd-ease-enter);
+}
+
+html[data-redesign="true"] .rd-article-scroll-bar.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+html[data-redesign="true"] .rd-article-scroll-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0.55rem 1.25rem;
+}
+
+html[data-redesign="true"] .rd-article-scroll-bar-title {
+  margin: 0;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+
+html[data-redesign="true"] .rd-article-scroll-bar-fee {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+html[data-redesign="true"] .rd-bar-fee-chip {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.35rem 0.45rem;
+  max-width: min(100%, 22rem);
+  padding: 0.28rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--foreground);
+  font-size: 0.72rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html[data-redesign="true"] .rd-bar-fee-chip-loading,
+html[data-redesign="true"] .rd-bar-fee-chip-muted {
+  color: var(--muted);
+}
+
+html[data-redesign="true"] .rd-bar-fee-chip-name {
+  font-weight: 650;
+}
+
+html[data-redesign="true"] .rd-bar-fee-chip-link {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+html[data-redesign="true"] .rd-bar-fee-chip strong {
+  color: var(--gas-low);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  html[data-redesign="true"] .rd-article-scroll-bar-inner {
+    padding: 0.45rem 1rem;
+  }
+
+  html[data-redesign="true"] .rd-bar-fee-chip-name {
+    display: none;
+  }
+}
+
 /* Hero network RPC pill (bottom-right) */
 html[data-redesign="true"] .rd-rpc-pill {
   width: 100%;

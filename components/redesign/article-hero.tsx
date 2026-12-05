@@ -29,6 +29,8 @@ export function ArticleHero({
   return (
     <header className="relative isolate overflow-hidden border-b border-line">
       <div className="relative min-h-[56vh] w-full md:min-h-[62vh]">
+        {/* Sentinel for ArticleScrollBar — when the hero top exits, show the fixed bar */}
+        <div id="rd-article-hero-end" className="pointer-events-none absolute inset-x-0 top-0 h-px" aria-hidden />
         <ContentImage
           src={image?.src}
           alt={image?.alt}

@@ -7,6 +7,7 @@ import { TrezorSidebar } from "@/components/affiliate/trezor-sidebar";
 import { ContentImage } from "@/components/content-image";
 import { JsonLd } from "@/components/json-ld";
 import { ArticleHero } from "@/components/redesign/article-hero";
+import { ArticleScrollBar } from "@/components/redesign/article-scroll-bar";
 import { ChainRpcStrip } from "@/components/redesign/chain-rpc-strip";
 import { HeroFeeChip } from "@/components/redesign/hero-fee-chip";
 import { QuickAnswer } from "@/components/redesign/quick-answer";
@@ -76,6 +77,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           ])}
         />
 
+        <ArticleScrollBar
+          title={post.title}
+          chainId={liveNetwork?.chainId}
+          chainLabel={liveNetwork?.name}
+        />
+
         <ArticleHero
           title={post.title}
           excerpt={post.excerpt}
@@ -136,8 +143,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </div>
           </div>
 
-          {/* Sticky on lg+: column stretches with the grid row so sticky has travel room */}
-          <div className="rd-article-sidebar lg:sticky lg:top-24 lg:z-10 lg:pb-16">
+          {/* Sticky clears navbar + article scroll bar */}
+          <div className="rd-article-sidebar lg:sticky lg:top-36 lg:z-10 lg:pb-16">
             <TrezorSidebar />
           </div>
         </div>

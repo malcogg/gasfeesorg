@@ -5,22 +5,25 @@ import { useEvmGasFees } from "@/hooks/use-evm-gas-fees";
 import { formatGweiWithUnit, formatUsd } from "@/lib/gas/format";
 
 /**
- * Compact live fee chip for article heroes.
- * Hides when the chain quote is missing or not ok — never invents numbers.
+ * Compact live fee chip for article heroes and the sticky scroll bar.
+ * Hides invented numbers — missing/stale quotes degrade gracefully.
  */
 export function HeroFeeChip({
   chainId,
   chainLabel,
+  variant = "hero",
 }: {
   chainId: number;
   chainLabel: string;
+  variant?: "hero" | "bar";
 }) {
   const { data, isLoading } = useEvmGasFees({ surface: "home" });
   const quote = data?.chains.find((chain) => chain.chainId === chainId);
+  const rootClass = variant === "bar" ? "rd-bar-fee-chip" : "rd-hero-fee-chip";
 
   if (isLoading && !quote) {
     return (
-      <p className="rd-hero-fee-chip rd-hero-fee-chip-loading" aria-busy="true">
+      <p className={`${rootClass} ${rootClass}-loading`} aria-busy="true">
         Loading {chainLabel} fee…
       </p>
     );
@@ -28,25 +31,27 @@ export function HeroFeeChip({
 
   if (!quote || quote.status !== "ok" || quote.freshness === "stale") {
     return (
-      <p className="rd-hero-fee-chip rd-hero-fee-chip-muted">
+      <p className={`${rootClass} ${rootClass}-muted`}>
         <Link href="/charts" className="underline underline-offset-2">
-          Open live tracker
+          Tracker
         </Link>
-        <span aria-hidden> · </span>
-        {chainLabel} quote unavailable
+        {variant === "hero" ? (
+          <>
+            <span aria-hidden> · </span>
+            {chainLabel} quote unavailable
+          </>
+        ) : null}
       </p>
     );
   }
 
   const send =
-    quote.costCompleteness === "execution_only"
-      ? null
-      : quote.transferCostUsd;
+    quote.costCompleteness === "execution_only" ? null : quote.transferCostUsd;
   const gwei = quote.proposeGasPrice;
 
   return (
-    <p className="rd-hero-fee-chip" title={`Updated ${quote.updatedAt}`}>
-      <span className="rd-hero-fee-chip-name">{chainLabel}</span>
+    <p className={rootClass} title={`Updated ${quote.updatedAt}`}>
+      <span className={`${rootClass}-name`}>{chainLabel}</span>
       <span aria-hidden>·</span>
       {send !== null && send !== undefined ? (
         <>
@@ -65,7 +70,7 @@ export function HeroFeeChip({
       ) : null}
       {gwei != null ? <span>{formatGweiWithUnit(gwei)}</span> : null}
       <span aria-hidden>·</span>
-      <Link href="/charts" className="rd-hero-fee-chip-link">
+      <Link href="/charts" className={`${rootClass}-link`}>
         Tracker
       </Link>
     </p>
