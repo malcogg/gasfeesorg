@@ -28,7 +28,7 @@ export default async function BlockchainPage({ params }: { params: Promise<{ slu
   const relatedPosts = postsForBlockchain(blockchain.slug);
 
   return (
-    <PageShell className="md:py-14">
+    <PageShell className="max-w-3xl md:py-14">
       <JsonLd
         data={breadcrumbSchema([
           { name: "Home", href: "/" },

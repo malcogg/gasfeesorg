@@ -64,12 +64,18 @@ export function postsForBlockchain(slug: string) {
   const blockchain = getBlockchain(slug);
   if (!blockchain) return [];
   const featured = postsForSlugs(blockchain.featuredSlugs);
-  const related = indexablePosts.filter((post) =>
-    [...post.categories, ...post.tags].some(
-      (value) => value.toLowerCase() === blockchain.name.toLowerCase() || value.toLowerCase() === slug,
-    ),
-  );
-  return [...new Map([...featured, ...related].map((post) => [post.slug, post])).values()];
+  const featuredSlugs = new Set(featured.map((post) => post.slug));
+  const name = blockchain.name.toLowerCase();
+  const nameSlug = name.replace(/\s+/g, "-");
+
+  // Only attach guides whose slug clearly belongs to this chain — WP categories are too noisy.
+  const related = indexablePosts.filter((post) => {
+    if (featuredSlugs.has(post.slug)) return false;
+    const postSlug = post.slug.toLowerCase();
+    return postSlug.includes(slug) || postSlug.includes(nameSlug);
+  });
+
+  return [...featured, ...related];
 }
 
 /** Suggest other chain fee guides for article sidebars / related blocks. */

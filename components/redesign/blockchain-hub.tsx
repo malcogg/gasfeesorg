@@ -1,15 +1,10 @@
 import Link from "next/link";
+import { ChainIcon } from "@/components/redesign/chain-icon";
 import { Reveal } from "@/components/redesign/reveal";
 import { getChainNetworkBySlug } from "@/content/chain-networks";
 import type { Blockchain, Post } from "@/lib/content/schemas";
 
-function mosaicSpan(index: number): string {
-  // Asymmetric spans across a 12-col grid
-  const pattern = ["span-7", "span-5", "span-4", "span-8", "span-5", "span-7", "span-6", "span-6"];
-  return pattern[index % pattern.length] ?? "span-6";
-}
-
-/** Asymmetric mosaic hub for a single blockchain. Guide tiles use placeholders only. */
+/** Editorial chain hub — single-column, list-led, no mosaic/cards. */
 export function BlockchainHub({
   blockchain,
   posts,
@@ -19,6 +14,11 @@ export function BlockchainHub({
 }) {
   const network = getChainNetworkBySlug(blockchain.slug);
   const primaryGuide = posts[0];
+  const chainIdForIcon =
+    network?.chainId ??
+    ({ ethereum: 1, base: 8453, arbitrum: 42161, optimism: 10, polygon: 137 } as Record<string, number>)[
+      blockchain.slug
+    ];
 
   return (
     <div className="rd-hub">
@@ -30,95 +30,108 @@ export function BlockchainHub({
         <span>{blockchain.name}</span>
       </nav>
 
-      <div className="rd-mosaic">
-        <Reveal className={`rd-mosaic-tile rd-mosaic-hero ${mosaicSpan(0)}`} delayMs={0}>
-          <p className="rd-mosaic-kicker">{blockchain.chainType}</p>
-          <h1 className="rd-mosaic-title">{blockchain.name} gas fees</h1>
-          <p className="rd-mosaic-copy">{blockchain.summary}</p>
-          <div className="rd-mosaic-actions">
-            {primaryGuide ? (
-              <Link href={`/${primaryGuide.slug}`} className="rd-mosaic-btn rd-mosaic-btn-primary">
-                Read fee guide
-              </Link>
-            ) : null}
-            <Link href="/charts" className="rd-mosaic-btn" data-cta={`blockchain_${blockchain.slug}_tracker`}>
-              Live tracker
+      <header className="rd-hub-hero">
+        <div className="rd-hub-hero-top">
+          {chainIdForIcon != null ? <ChainIcon chainId={chainIdForIcon} size={28} /> : null}
+          <p className="rd-hub-kicker">{blockchain.chainType}</p>
+        </div>
+        <h1 className="rd-hub-title">{blockchain.name} gas fees</h1>
+        <p className="rd-hub-lede">{blockchain.summary}</p>
+        <div className="rd-hub-actions">
+          {primaryGuide ? (
+            <Link href={`/${primaryGuide.slug}`} className="rd-hub-btn rd-hub-btn-primary">
+              Read fee guide
             </Link>
-          </div>
-        </Reveal>
-
-        <Reveal className="rd-mosaic-tile rd-mosaic-stat span-5" delayMs={60}>
-          <p className="rd-mosaic-label">Ticker</p>
-          <p className="rd-mosaic-stat-value">{blockchain.ticker ?? "Varies"}</p>
-          <p className="rd-mosaic-stat-note">Native gas token context for wallet quotes.</p>
-        </Reveal>
-
-        <Reveal className="rd-mosaic-tile rd-mosaic-stat span-7" delayMs={100}>
-          <p className="rd-mosaic-label">Fee model</p>
-          <p className="rd-mosaic-stat-text">{blockchain.feeModel}</p>
-        </Reveal>
-
-        {network ? (
-          <Reveal className="rd-mosaic-tile rd-mosaic-network span-12" delayMs={120}>
-            <p className="rd-mosaic-label">Network</p>
-            <div className="rd-mosaic-network-row">
-              <span>
-                Chain ID <strong>{network.chainId}</strong>
-              </span>
-              <span>
-                Symbol <strong>{network.symbol}</strong>
-              </span>
-              <a href={network.explorerUrl} target="_blank" rel="noopener noreferrer">
-                Explorer
-              </a>
-              <code>{network.publicRpcUrls[0]}</code>
-            </div>
-          </Reveal>
-        ) : null}
-
-        <Reveal className="rd-mosaic-tile rd-mosaic-faq span-5" delayMs={140}>
-          <h2 className="rd-mosaic-section-title">FAQ</h2>
-          <dl className="rd-mosaic-faq-list">
-            <div>
-              <dt>How are {blockchain.name} gas fees paid?</dt>
-              <dd>{blockchain.feeModel}</dd>
-            </div>
-            <div>
-              <dt>What type of chain is {blockchain.name}?</dt>
-              <dd>{blockchain.chainType}</dd>
-            </div>
-          </dl>
-        </Reveal>
-
-        <Reveal className="rd-mosaic-tile rd-mosaic-cta span-7" delayMs={160}>
-          <p className="rd-mosaic-label">Next step</p>
-          <p className="rd-mosaic-stat-text">
-            Read a guide, then compare live fees on the multichain tracker before you sign.
-          </p>
-          <Link href="/charts" className="rd-mosaic-btn rd-mosaic-btn-primary mt-4 inline-flex">
-            Open tracker
-          </Link>
-        </Reveal>
-
-        {posts.map((post, index) => (
-          <Reveal
-            key={post.slug}
-            className={`rd-mosaic-tile rd-mosaic-guide ${mosaicSpan(index + 2)}`}
-            delayMs={180 + Math.min(index * 40, 240)}
+          ) : null}
+          <Link
+            href="/charts"
+            className="rd-hub-btn"
+            data-cta={`blockchain_${blockchain.slug}_tracker`}
           >
-            <Link href={`/${post.slug}`} className="rd-mosaic-guide-link">
-              <div className="rd-mosaic-placeholder" aria-hidden>
-                <span className="rd-mosaic-placeholder-mark">{blockchain.ticker ?? "GF"}</span>
-              </div>
-              <div className="rd-mosaic-guide-body">
-                <p className="rd-mosaic-label">Guide</p>
-                <h3 className="rd-mosaic-guide-title">{post.title}</h3>
-                <p className="rd-mosaic-guide-excerpt">{post.excerpt}</p>
-              </div>
-            </Link>
-          </Reveal>
-        ))}
-      </div>
+            Live tracker
+          </Link>
+        </div>
+      </header>
+
+      <dl className="rd-hub-facts">
+        <div className="rd-hub-fact">
+          <dt>Ticker</dt>
+          <dd>{blockchain.ticker ?? "Varies"}</dd>
+        </div>
+        <div className="rd-hub-fact rd-hub-fact-wide">
+          <dt>Fee model</dt>
+          <dd>{blockchain.feeModel}</dd>
+        </div>
+        {network ? (
+          <>
+            <div className="rd-hub-fact">
+              <dt>Chain ID</dt>
+              <dd>{network.chainId}</dd>
+            </div>
+            <div className="rd-hub-fact rd-hub-fact-wide">
+              <dt>Public RPC</dt>
+              <dd>
+                <code>{network.publicRpcUrls[0]}</code>
+                <span aria-hidden> · </span>
+                <a href={network.explorerUrl} target="_blank" rel="noopener noreferrer">
+                  Explorer
+                </a>
+              </dd>
+            </div>
+          </>
+        ) : null}
+      </dl>
+
+      <section className="rd-hub-section">
+        <div className="rd-hub-section-head">
+          <h2>Guides</h2>
+          <p>Start with these {blockchain.name} fee explainers.</p>
+        </div>
+        {posts.length ? (
+          <ol className="rd-hub-guide-list">
+            {posts.map((post, index) => (
+              <Reveal key={post.slug} as="li" className="rd-hub-guide-item" delayMs={Math.min(index * 24, 200)}>
+                <span className="rd-hub-guide-rank" aria-hidden>
+                  {index + 1}.
+                </span>
+                <div>
+                  <Link href={`/${post.slug}`} className="rd-hub-guide-link">
+                    {post.title}
+                  </Link>
+                  <p className="rd-hub-guide-excerpt">{post.excerpt}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ol>
+        ) : (
+          <p className="rd-hub-empty">No dedicated guides yet — check the live tracker meanwhile.</p>
+        )}
+      </section>
+
+      <section className="rd-hub-section">
+        <div className="rd-hub-section-head">
+          <h2>FAQ</h2>
+          <p>Short answers for the two questions people ask first.</p>
+        </div>
+        <dl className="rd-hub-faq">
+          <div>
+            <dt>How are {blockchain.name} gas fees paid?</dt>
+            <dd>{blockchain.feeModel}</dd>
+          </div>
+          <div>
+            <dt>What type of chain is {blockchain.name}?</dt>
+            <dd>{blockchain.chainType}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section className="rd-hub-section rd-hub-next">
+        <h2>Next step</h2>
+        <p>
+          Read a guide, then confirm the live estimate in your wallet. Compare networks on the{" "}
+          <Link href="/charts">multichain tracker</Link>.
+        </p>
+      </section>
     </div>
   );
 }
