@@ -53,7 +53,14 @@ export const metadata: Metadata = {
     url: siteConfig.url,
     siteName: siteConfig.name,
     type: "website",
-    images: [{ url: absoluteOgDefault(), width: 1200, height: 630, alt: siteConfig.name }],
+    images: [
+      {
+        url: absoluteOgDefault(),
+        width: siteConfig.ogImageWidth,
+        height: siteConfig.ogImageHeight,
+        alt: siteConfig.name,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -67,7 +74,7 @@ export const metadata: Metadata = {
 };
 
 function absoluteOgDefault() {
-  return new URL("/og-default.png", siteConfig.url).toString();
+  return new URL(siteConfig.ogImagePath, siteConfig.url).toString();
 }
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
