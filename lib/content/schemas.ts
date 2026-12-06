@@ -7,7 +7,14 @@ export const postSchema = z.object({
   slug: z.string(),
   title: z.string(),
   excerpt: z.string(),
-  body: z.array(z.string()),
+  body: z.array(z.string()).default([]),
+  html: z.string().default(""),
+  image: z
+    .object({
+      src: z.string(),
+      alt: z.string().optional(),
+    })
+    .optional(),
   publishedAt: z.string(),
   updatedAt: z.string(),
   author: z.string(),
@@ -15,6 +22,10 @@ export const postSchema = z.object({
   tags: z.array(z.string()).default([]),
   related: z.array(z.string()).default([]),
   cleanupStatus: contentStatusSchema.default("preserve"),
+  /** Optional short answer — never auto-invented; render before body when set. */
+  quickAnswer: z.string().optional(),
+  /** When set, article chrome shows RPC strip + hero fee chip for this chain. */
+  liveFeeChainSlug: z.string().optional(),
   seo: z
     .object({
       title: z.string().optional(),

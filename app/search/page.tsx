@@ -1,6 +1,7 @@
 import { PageShell } from "@/components/page-shell";
 import { SectionHeader } from "@/components/section-header";
 import { getSearchDocuments } from "@/lib/content";
+import { sanitizeSearchQuery } from "@/lib/search/sanitize";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { SearchClient } from "./search-client";
 
@@ -13,10 +14,11 @@ export const metadata = buildMetadata({
 export default async function SearchPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string }>;
+  searchParams: Promise<{ q?: string | string[] }>;
 }) {
   const params = await searchParams;
-  const query = params.q ?? "";
+  const raw = Array.isArray(params.q) ? params.q[0] : params.q;
+  const query = sanitizeSearchQuery(raw ?? "");
 
   return (
     <PageShell>

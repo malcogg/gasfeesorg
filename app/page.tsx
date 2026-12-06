@@ -1,13 +1,34 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ContentCard } from "@/components/content-card";
 import { JsonLd } from "@/components/json-ld";
+import { RedesignHomePage } from "@/components/redesign/home-page";
 import { SearchBox } from "@/components/search-box";
 import { SectionHeader } from "@/components/section-header";
-import { blockchains, posts, topics, tools } from "@/lib/content";
+import { blockchains, indexablePosts, topics, tools } from "@/lib/content";
+import { isRedesignEnabled } from "@/lib/redesign/flag";
+import { buildMetadata } from "@/lib/seo/metadata";
 import { organizationSchema, websiteSchema } from "@/lib/seo/schema";
 
+export const metadata: Metadata = buildMetadata({
+  title: "GasFees.org",
+  description:
+    "Search clear, practical gas fee guides, blockchain explainers, tools, and trackers for crypto transaction costs.",
+  path: "/",
+});
+
 export default function Home() {
-  const featuredPosts = posts.slice(0, 3);
+  if (isRedesignEnabled()) {
+    return (
+      <>
+        <JsonLd data={websiteSchema()} />
+        <JsonLd data={organizationSchema()} />
+        <RedesignHomePage />
+      </>
+    );
+  }
+
+  const featuredPosts = indexablePosts.slice(0, 3);
   const featuredChains = blockchains.slice(0, 6);
 
   return (
@@ -22,8 +43,8 @@ export default function Home() {
           Search crypto gas fees before you spend them.
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-muted">
-          Clear guides, chain explainers, calculators, and tracker pages for understanding transaction
-          costs across major blockchains.
+          Clear guides, chain explainers, calculators, and tracker pages for understanding transaction costs across
+          major blockchains.
         </p>
         <div className="mt-10 w-full">
           <SearchBox large />
@@ -39,12 +60,34 @@ export default function Home() {
             </Link>
           ))}
         </div>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link
+            href="/charts"
+            className="rounded-full bg-foreground px-5 py-3 text-sm font-semibold text-background"
+            data-cta="home_tracker"
+          >
+            Open live gas tracker
+          </Link>
+          <Link
+            href="/tools/aptos-gas-fee-calculator"
+            className="rounded-full border border-line bg-surface px-5 py-3 text-sm font-semibold"
+            data-cta="home_aptos_calculator"
+          >
+            Aptos calculator
+          </Link>
+        </div>
       </section>
 
       <section className="border-y border-line bg-surface">
-        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-14 md:grid-cols-3">
+        <div className="mx-auto grid max-w-5xl gap-8 px-5 py-14 md:grid-cols-2">
           {tools.map((tool) => (
-            <ContentCard key={tool.slug} eyebrow={tool.status} title={tool.name} excerpt={tool.description} href={tool.href} />
+            <ContentCard
+              key={tool.slug}
+              eyebrow={tool.status}
+              title={tool.name}
+              excerpt={tool.description}
+              href={tool.href}
+            />
           ))}
         </div>
       </section>
@@ -53,11 +96,18 @@ export default function Home() {
         <SectionHeader
           eyebrow="Featured guides"
           title="Start with the pages that answer real transaction questions."
-          description="The new information architecture favors search, reading, and internal discovery over noisy archive pages."
+          description="The information architecture favors search, reading, and internal discovery over noisy archive pages."
         />
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {featuredPosts.map((post) => (
-            <ContentCard key={post.slug} eyebrow="Guide" title={post.title} excerpt={post.excerpt} href={`/${post.slug}`} />
+            <ContentCard
+              key={post.slug}
+              eyebrow={post.categories[0] ?? "Guide"}
+              title={post.title}
+              excerpt={post.excerpt}
+              href={`/${post.slug}`}
+              image={post.image}
+            />
           ))}
         </div>
       </section>
@@ -78,7 +128,11 @@ export default function Home() {
         </div>
         <div className="mt-8 flex flex-wrap gap-2">
           {topics.map((topic) => (
-            <Link key={topic.slug} href={`/topics/${topic.slug}`} className="text-sm font-medium text-accent-strong underline">
+            <Link
+              key={topic.slug}
+              href={`/topics/${topic.slug}`}
+              className="text-sm font-medium text-accent-strong underline"
+            >
               {topic.name}
             </Link>
           ))}

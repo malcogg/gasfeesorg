@@ -3,6 +3,10 @@ export const siteConfig = {
   url: "https://gasfees.org",
   description:
     "Search clear, practical gas fee guides, blockchain explainers, tools, and trackers for crypto transaction costs.",
+  /** Site-wide Open Graph / Twitter preview image (1200×630). */
+  ogImagePath: "/og-default.jpg",
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
   nav: [
     { href: "/search", label: "Search" },
     { href: "/blog", label: "Blog" },

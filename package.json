@@ -7,12 +7,17 @@
     "build": "next build",
     "postbuild": "pagefind --site .next/server/app --output-path public/pagefind --glob \"**/*.html\" || echo \"Pagefind index skipped for this build output\"",
     "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test lib/gas/**/*.test.ts",
     "start": "next start",
     "lint": "eslint",
+    "content:chain-drafts": "node scripts/content/generate-chain-drafts.mjs",
+    "seo:diff": "node scripts/seo/preview-diff.mjs",
     "wp:import": "node scripts/wordpress/import.mjs",
     "wp:validate": "node scripts/wordpress/validate.mjs"
   },
   "dependencies": {
+    "@tanstack/react-query": "^5.100.5",
+    "lucide-react": "^1.11.0",
     "next": "16.2.4",
     "react": "19.2.4",
     "react-dom": "19.2.4",
@@ -27,6 +32,7 @@
     "eslint-config-next": "16.2.4",
     "pagefind": "^1.5.2",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

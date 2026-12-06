@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { SearchBox } from "@/components/search-box";
+import { filterSearchInput, sanitizeSearchQuery } from "@/lib/search/sanitize";
 
 export type SearchDocument = {
   type: string;
@@ -19,9 +20,10 @@ export function SearchClient({
   documents: SearchDocument[];
   initialQuery: string;
 }) {
-  const [query, setQuery] = useState(initialQuery);
+  const safeInitial = sanitizeSearchQuery(initialQuery);
+  const [query, setQuery] = useState(safeInitial);
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = sanitizeSearchQuery(query).toLowerCase();
     if (!q) return documents.slice(0, 8);
     return documents
       .map((document) => {
@@ -36,16 +38,29 @@ export function SearchClient({
       .map((result) => result.document);
   }, [documents, query]);
 
+  const displayQuery = sanitizeSearchQuery(query);
+
   return (
     <div>
-      <div onChangeCapture={(event) => {
-        const target = event.target as HTMLInputElement;
-        if (target.id === "site-search") setQuery(target.value);
-      }}>
-        <SearchBox defaultValue={initialQuery} large />
+      <div
+        onChangeCapture={(event) => {
+          const target = event.target as HTMLInputElement;
+          if (target.id === "site-search") {
+            setQuery(filterSearchInput(target.value));
+          }
+        }}
+      >
+        <SearchBox defaultValue={safeInitial} large />
       </div>
-      <p className="mt-6 text-sm text-muted">
-        {results.length} result{results.length === 1 ? "" : "s"} {query ? `for "${query}"` : "to explore"}
+      <p className="mt-6 break-words text-sm text-muted">
+        {results.length} result{results.length === 1 ? "" : "s"}{" "}
+        {displayQuery ? (
+          <>
+            for <span className="font-medium text-foreground">&ldquo;{displayQuery}&rdquo;</span>
+          </>
+        ) : (
+          "to explore"
+        )}
       </p>
       <div className="mt-8 divide-y divide-line rounded-3xl border border-line bg-surface">
         {results.map((result) => (

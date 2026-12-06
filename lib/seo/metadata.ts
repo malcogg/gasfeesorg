@@ -8,6 +8,8 @@ type PageMeta = {
   type?: "website" | "article";
   publishedAt?: string;
   updatedAt?: string;
+  /** Ignored for now — every page uses the site-wide OG image. */
+  image?: string;
 };
 
 export function buildMetadata({
@@ -19,6 +21,7 @@ export function buildMetadata({
   updatedAt,
 }: PageMeta): Metadata {
   const url = absoluteUrl(path);
+  const ogImage = absoluteUrl(siteConfig.ogImagePath);
 
   return {
     title,
@@ -34,11 +37,20 @@ export function buildMetadata({
       type,
       publishedTime: publishedAt,
       modifiedTime: updatedAt,
+      images: [
+        {
+          url: ogImage,
+          width: siteConfig.ogImageWidth,
+          height: siteConfig.ogImageHeight,
+          alt: siteConfig.name,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: [ogImage],
     },
   };
 }
